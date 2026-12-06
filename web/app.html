@@ -1,0 +1,3014 @@
+<!doctype html>
+<html lang="en">
+<head><script id="bayan-reset">
+(function(){ if (!/[?&]reset/.test(location.search)) return;
+  (async function(){
+    try { var rs = await navigator.serviceWorker.getRegistrations(); for (var i=0;i<rs.length;i++){ try{ await rs[i].unregister(); }catch(e){} } } catch(e){}
+    try { var ks = await caches.keys(); for (var j=0;j<ks.length;j++){ try{ await caches.delete(ks[j]); }catch(e){} } } catch(e){}
+    try { localStorage.removeItem("bayan-build-seen"); } catch(e){}
+    setTimeout(function(){ location.replace(location.origin + location.pathname + "?fresh=" + Date.now()); }, 400);
+  })();
+})();
+</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Bayan · Tafsir Ibn Kathir</title>
+<link rel="preload" href="fonts/AmiriQuran-400-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/PlayfairDisplay-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts.css">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png" sizes="180x180">
+<link rel="mask-icon" href="icon-512.png" color="#A55C4D">
+<meta name="theme-color" content="#F7F4EF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12171C" media="(prefers-color-scheme: dark)">
+<meta name="description" content="Bayan reads the Quran with Ibn Kathir's tafsir beside it. 114 chapters, Arabic and recitation, works offline.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bayan">
+<meta property="og:title" content="Bayan, the tafsir app you can actually read">
+<meta property="og:description" content="Verse first, then what Ibn Kathir said about it. 114 chapters, Arabic and recitation, free and offline.">
+<meta property="og:image" content="https://bayan.fihr-ai.workers.dev/og-1200x630.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://bayan.fihr-ai.workers.dev/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Bayan, the tafsir app you can actually read">
+<meta name="twitter:description" content="Verse first, then what Ibn Kathir said about it. Free, offline, 114 chapters.">
+<meta name="twitter:image" content="https://bayan.fihr-ai.workers.dev/og-1200x630.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Bayan">
+<meta name="mobile-web-app-capable" content="yes">
+<style>
+:root{
+  --arb:1.18;
+  --ivory:#F7F4EF; --paper:#FFFFFF; --navy:#1A2B3C; --burgundy:#A55C4D;
+  --muted:#57504a;--muted-old:#6B6F76; --line:#E4DED4; --body:#22262B; --base:17px; --wan:17px;
+  --serif:"Playfair Display",Georgia,serif;
+  --sans:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  --arabic:"Amiri Quran","Amiri","Noto Naskh Arabic","Scheherazade New","Traditional Arabic",serif;
+  --shadow:0 1px 2px rgba(26,43,60,.06),0 8px 24px rgba(26,43,60,.05);
+  --playbg:rgba(165,92,77,.075); --playring:rgba(165,92,77,.07);
+  --playedging:rgba(165,92,77,.22); --playrule:rgba(165,92,77,.55);
+  --vnum-bg:rgba(165,92,77,.13);
+}
+body.dark{
+  --ivory:#12171C; --paper:#182028; --navy:#E8EDF2; --burgundy:#C98070;
+  --muted:#9AA3AC; --line:#2B353E; --body:#DDE4EA;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25);
+  --playbg:rgba(201,128,112,.11); --playring:rgba(201,128,112,.08);
+  --playedging:rgba(201,128,112,.38); --playrule:rgba(201,128,112,.6);
+  --vnum-bg:rgba(201,128,112,.18);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--ivory);color:var(--body);
+  font-family:var(--sans);font-size:var(--base);line-height:1.62;-webkit-text-size-adjust:100%}
+a{color:var(--burgundy)}
+header{position:sticky;top:0;z-index:40;background:var(--paper);border-bottom:1px solid var(--line);
+  box-shadow:0 1px 0 rgba(26,43,60,.03)}
+.bar{max-width:1120px;margin:0 auto;padding:11px 16px;display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+.mark{font-family:var(--serif);font-size:19px;color:var(--navy);font-weight:700;line-height:1.1;letter-spacing:-.01em}
+.mark small{display:block;font-family:var(--sans);font-size:10.5px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--burgundy);font-weight:600;margin-top:2px}
+.grow{flex:1}
+.searchwrap{position:relative;flex:1;min-width:170px;max-width:340px}
+#q{width:100%;padding:9px 13px 9px 34px;border:1px solid var(--line);border-radius:10px;
+  background:var(--ivory);color:var(--body);font-family:inherit;font-size:14px}
+#q:focus{outline:2px solid var(--burgundy);outline-offset:1px}
+.searchwrap svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);opacity:.45}
+button{font-family:inherit;font-size:13px;padding:8px 11px;border:1px solid var(--line);
+  background:var(--paper);color:var(--body);border-radius:9px;cursor:pointer;transition:.15s}
+button:hover{border-color:var(--burgundy);color:var(--burgundy)}
+button.on{background:var(--navy);color:var(--paper);border-color:var(--navy)}
+body.dark button.on{background:var(--burgundy);border-color:var(--burgundy);color:#12171C}
+.prog{height:3px;background:var(--line)}
+.prog i{display:block;height:3px;background:var(--burgundy);width:0;transition:width .2s}
+main{max-width:1120px;margin:0 auto;padding:0 16px 108px;display:grid;
+  grid-template-columns:290px minmax(0,1fr);gap:30px;align-items:start}
+@media(max-width:860px){
+  main{grid-template-columns:1fr;gap:0;padding-bottom:132px}
+  #nav{display:none}
+  body.listmode #nav{display:block;border:0;padding:14px 0}
+  body.listmode #reader{display:none}
+}
+/* sidebar */
+#nav{border-right:1px solid var(--line);padding:18px 18px 18px 0;position:sticky;top:64px;
+  max-height:calc(100vh - 70px);overflow:auto}
+body.dark #nav{border-color:var(--line)}
+.ch{display:flex;gap:10px;align-items:baseline;width:100%;text-align:left;border:0;background:none;
+  padding:8px 10px;border-radius:9px;font-size:14px;color:var(--body);cursor:pointer}
+.ch:hover{background:var(--ivory);color:var(--burgundy)}
+.ch.active{background:var(--navy);color:var(--paper)}
+body.dark .ch.active{background:var(--burgundy);color:#12171C}
+.ch b{font-variant-numeric:tabular-nums;font-size:12px;color:var(--muted);min-width:26px}
+.ch.active b{color:inherit;opacity:.75}
+.ch span{flex:1}
+.ch em{font-style:normal;font-size:11px;color:var(--muted)}
+.ch.active em{color:inherit;opacity:.8}
+/* reader */
+#reader{min-width:0;padding-top:20px;max-width:760px}
+.surahhead{margin:0 0 18px}
+.surahhead h1{font-family:var(--serif);font-size:clamp(26px,4vw,36px);line-height:1.15;margin:0 0 6px;
+  color:var(--navy);letter-spacing:-.015em}
+.surahhead .meta{font-size:12.5px;color:var(--muted);display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.pill{display:inline-block;padding:3px 9px;border-radius:999px;background:var(--paper);
+  border:1px solid var(--line);font-size:11.5px;color:var(--muted)}
+.intro{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px 20px;
+  margin:0 0 16px;box-shadow:var(--shadow);font-size:calc(var(--base) - .5px);color:var(--body)}
+.intro p{margin:0 0 12px;max-width:70ch}
+.intro summary{cursor:pointer;font-weight:600;color:var(--navy);padding:2px 0;list-style:none}
+.intro summary::-webkit-details-marker{display:none}
+.intro summary::after{content:" +";color:var(--burgundy);font-weight:700}
+.intro[open] summary::after{content:" \2212"}
+.intro[open] summary{margin-bottom:10px}
+.intro p:last-child{margin-bottom:0}
+.card{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px 22px;
+  transition:background .25s ease,border-color .25s ease,box-shadow .25s ease;
+  margin:0 0 18px;box-shadow:var(--shadow);scroll-margin-top:84px}
+.card:target,.card.hit{border-color:var(--playedging);box-shadow:0 0 0 3px var(--playring)}
+.vhead{display:flex;align-items:center;gap:9px;margin:0 0 12px;flex-wrap:wrap}
+.vnum{font-family:var(--serif);font-weight:700;color:var(--paper);background:var(--navy);
+  min-width:30px;height:30px;border-radius:999px;display:grid;place-items:center;font-size:13px;
+  padding:0 9px;font-variant-numeric:tabular-nums}
+body.dark .vnum{background:var(--burgundy);color:#12171C}
+.vhead .sp{flex:1}
+.small{font-size:12px;padding:6px 9px;border-radius:8px}
+.ayah{direction:rtl;unicode-bidi:isolate;text-align:right;font-family:var(--arabic);font-size:calc(1em * var(--arb,1));
+  font-size:calc(var(--base) * 1.74);line-height:2.02;letter-spacing:0;color:var(--navy);
+  padding:14px 16px;margin:0 0 16px;background:linear-gradient(180deg,rgba(165,92,77,.05),rgba(165,92,77,.02));
+  border-radius:12px;border:1px solid rgba(165,92,77,.16)}
+body.dark .ayah{color:var(--navy);background:rgba(201,128,112,.07);border-color:rgba(201,128,112,.22)}
+.rel{margin:14px 0 0;padding:12px 14px;border:1px dashed var(--line);border-radius:10px;background:rgba(0,0,0,.02)}
+body.dark .rel{background:rgba(255,255,255,.03)}
+.rellab{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:8px}
+.relrow{display:flex;gap:10px;align-items:flex-start;margin:6px 0}
+.refchip{font-size:12px;padding:4px 8px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--burgundy);font-weight:600;cursor:pointer;white-space:nowrap}
+.relar{font-family:var(--arabic);font-size:1.12em;line-height:2;direction:rtl;unicode-bidi:isolate;color:var(--navy);flex:1}
+body.dark .relar{color:var(--body)}
+body.nosidebar #nav{display:none}
+@media(max-width:820px){body.nosidebar #nav{display:block}}
+.card p{margin:0 0 12px;max-width:66ch;font-size:calc(var(--base) + .4px);line-height:1.62}
+.card p + p{margin-top:.42em}
+.card p:last-child{margin-bottom:0}
+.card .acts{display:flex;gap:7px;margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);flex-wrap:wrap}
+.card .acts button{font-size:11.5px;padding:6px 9px}
+.note{margin-top:11px;display:none}
+.note textarea{width:100%;min-height:78px;padding:10px 12px;border:1px solid var(--line);
+  border-radius:10px;font-family:inherit;font-size:13.5px;background:var(--ivory);color:var(--body);resize:vertical}
+.note textarea:focus{outline:2px solid var(--burgundy);outline-offset:1px}
+/* verse navigator */
+#stepbar{position:fixed;left:0;right:0;bottom:var(--barh,69px);z-index:39;background:var(--paper);
+  border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(26,43,60,.06);padding:9px 14px}
+#stepbar .in{max-width:1120px;margin:0 auto;display:flex;gap:9px;align-items:center}
+#stepbar .lbl{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+#stepbar input{width:58px;padding:7px 8px;border:1px solid var(--line);border-radius:8px;
+  background:var(--ivory);color:var(--body);font-family:inherit;font-size:13px;text-align:center}
+#stepbar .in .grow{flex:1}
+/* panels */
+.panel{position:fixed;inset:0;z-index:60;background:rgba(18,23,28,.42);display:none;padding:20px}
+.panel.open{display:block}
+.sheet{max-width:620px;margin:6vh auto 0;background:var(--paper);border-radius:18px;
+  border:1px solid var(--line);box-shadow:0 24px 60px rgba(0,0,0,.25);max-height:82vh;overflow:auto}
+.sheet .top{display:flex;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line);
+  position:sticky;top:0;background:var(--paper);z-index:2}
+.sheet .top h2{font-family:var(--serif);font-size:20px;margin:0;color:var(--navy);flex:1}
+.sheet .body{padding:16px 20px 22px}
+.sheet ul{list-style:none;margin:0;padding:0}
+.sheet li{padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.sheet li:last-child{border:0}
+.sheet li button{width:100%;text-align:left;border:0;background:none;padding:0;font-size:14px}
+.sheet li .sub{color:var(--muted);font-size:12px;display:block;margin-top:3px}
+.theme{border-bottom:1px solid var(--line);padding:4px 0}
+.theme summary{cursor:pointer;font-weight:600;font-size:14px;color:var(--navy);padding:9px 0;list-style:none}
+.theme summary::-webkit-details-marker{display:none}
+.theme summary::after{content:" \203A";float:right;color:var(--burgundy);transition:.15s}
+.theme[open] summary::after{transform:rotate(90deg)}
+.subtopic{margin:0 0 10px}
+.subname{font-size:12px;color:var(--muted);margin:0 0 5px}
+.topic{margin:0 0 14px}
+.topic h3{margin:0 0 5px;font-size:14px;color:var(--navy)}
+.topic .links{display:flex;flex-wrap:wrap;gap:6px}
+.topic .links button{font-size:12px;padding:5px 9px;border-radius:999px}
+.qtext{font-family:var(--serif);font-size:19px;line-height:1.4;margin:0 0 14px;color:var(--navy)}
+.opt{display:block;width:100%;text-align:left;margin:0 0 9px;padding:12px 14px}
+.opt.right{border-color:#2E7D5B;background:rgba(46,125,91,.1);color:#2E7D5B}
+.opt.wrong{border-color:#B23B3B;background:rgba(178,59,59,.08);color:#B23B3B}
+#toast{position:fixed;left:50%;bottom:82px;transform:translateX(-50%) translateY(18px);z-index:80;
+  background:var(--navy);color:var(--paper);padding:10px 16px;border-radius:999px;font-size:13px;
+  opacity:0;pointer-events:none;transition:.22s}
+body.dark #toast{background:var(--burgundy);color:#12171C}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.empty{color:var(--muted);font-size:14px;padding:12px 0}
+mark{background:rgba(165,92,77,.22);color:inherit;border-radius:3px;padding:0 1px}
+.spin{display:inline-block;width:14px;height:14px;border:2px solid var(--line);
+  border-top-color:var(--burgundy);border-radius:50%;animation:s .7s linear infinite;vertical-align:-2px}
+@keyframes s{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.parts{margin-top:10px;display:grid;gap:8px}
+.part{border:1px solid var(--line);border-radius:12px;background:var(--paper);padding:2px 14px}
+.part summary{cursor:pointer;font-weight:600;color:var(--navy);padding:11px 0;list-style:none;display:flex;gap:8px;align-items:baseline}
+.part summary::-webkit-details-marker{display:none}
+.part summary::before{content:"+";color:var(--burgundy);font-weight:700;width:14px;flex:0 0 14px}
+.part[open] summary::before{content:"\2212"}
+.part summary em{margin-left:auto;font-style:normal;font-size:11.5px;color:var(--muted);font-weight:500;white-space:nowrap}
+.part[open] summary{border-bottom:1px solid var(--line);margin-bottom:10px}
+.part p{margin:0 0 12px}
+
+/* --- v2.0: recitation, verse cards, global search, reading plan --- */
+.card .acts .play.on{border-color:var(--burgundy);color:var(--burgundy);background:rgba(165,92,77,.08)}
+.planchip{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;color:var(--muted);
+  border:1px solid var(--line);border-radius:999px;padding:3px 9px;background:var(--paper);cursor:pointer;white-space:nowrap}
+.planchip b{color:var(--burgundy);font-variant-numeric:tabular-nums;font-weight:600}
+#srchres{margin:0 0 20px}
+#srchres .hdr{font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);
+  font-weight:600;margin:0 0 10px;display:flex;gap:8px;align-items:center}
+.srchhit{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--paper);
+  border-radius:12px;padding:11px 13px;margin:0 0 9px;font-size:13.5px;line-height:1.55;color:var(--body);
+  box-shadow:var(--shadow)}
+.srchhit:hover{border-color:var(--burgundy)}
+.srchhit b{display:block;font-size:11.5px;color:var(--burgundy);letter-spacing:.04em;margin-bottom:3px;font-weight:600}
+.plangoal{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.plangoal button.on{background:var(--navy);border-color:var(--navy);color:var(--paper)}
+
+/* v2.1 hero, ring, chips, recap */
+#hero{max-width:1120px;margin:0 auto;padding:14px 16px 0}
+.hero{border:1px solid var(--line);background:var(--paper);border-radius:16px;padding:14px 16px;
+  margin-bottom:11px;box-shadow:var(--shadow)}
+.hero .kick{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--burgundy);
+  font-weight:600;margin-bottom:6px}
+.hero .ar{font-family:var(--arabic);font-size:27px;line-height:1.9;text-align:right;direction:rtl;
+  color:var(--navy);margin-bottom:7px}
+.hero .tx{font-size:13.5px;color:var(--body);line-height:1.6}
+.hero .go{display:flex;gap:8px;align-items:center;margin-top:10px}
+.hero .go button{font-size:12px;padding:6px 11px}
+#ring{width:46px;height:46px;flex:0 0 46px}
+#ring circle{fill:none;stroke-width:5}
+#ring .trk{stroke:var(--line)}
+#ring .val{stroke:var(--burgundy);stroke-linecap:round;transform:rotate(-90deg);transform-origin:50% 50%;
+  transition:stroke-dashoffset .5s ease}
+.hero .plan{flex:1;font-size:12.5px;color:var(--muted);line-height:1.45}
+.hero .plan b{color:var(--navy);font-size:15px;font-variant-numeric:tabular-nums}
+.endcard{border:1px dashed var(--line);border-radius:16px;padding:26px 18px;text-align:center;
+  margin:22px 0 90px;background:var(--paper)}
+.endcard h3{font-family:var(--serif);font-size:19px;color:var(--navy);margin:0 0 6px}
+.endcard p{font-size:13.5px;color:var(--muted);margin:0 0 14px}
+.endcard .row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.endcard .row button.ghost{background:transparent;border:1px solid var(--line);color:var(--burgundy)}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}
+.tags button{font-size:11px;padding:4px 9px;border-radius:999px}
+.tags button.on{background:var(--burgundy);color:#fff;border-color:var(--burgundy)}
+.wk{display:flex;align-items:flex-end;gap:7px;height:96px;margin:6px 0 14px}
+.wk .b{flex:1;background:var(--line);border-radius:5px 5px 0 0;position:relative;min-height:3px}
+.wk .b.on{background:var(--burgundy)}
+.wk .b span{position:absolute;top:-17px;left:0;right:0;text-align:center;font-size:10px;color:var(--muted)}
+.wk .b em{position:absolute;bottom:-18px;left:0;right:0;text-align:center;font-size:10px;color:var(--muted);font-style:normal}
+.refl{border:1px solid var(--line);border-radius:12px;padding:11px 13px;margin-bottom:9px;background:var(--ivory)}
+.refl b{display:block;font-size:11.5px;color:var(--burgundy);margin-bottom:4px}
+.refl p{margin:0;font-size:13px;line-height:1.55}
+.refl .del{float:right;font-size:11px;color:var(--muted);background:none;border:0;cursor:pointer}
+
+/* v3.0 tabbed shell, deep-link offset, downloads */
+.card{scroll-margin-top:104px}
+#view-chapters .chapbar{max-width:1120px;margin:0 auto;padding:14px 16px 6px}
+#view-chapters .chapbar input{width:100%;font:inherit;font-size:15px;padding:11px 14px;border-radius:12px;
+  border:1px solid var(--line);background:var(--paper);color:var(--body)}
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;background:var(--paper);
+  border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -6px 20px rgba(26,43,60,.06)}
+.tabbar button{flex:1;border:0;background:none;font:inherit;font-size:11px;letter-spacing:.02em;
+  color:var(--muted);padding:7px 2px;border-radius:10px;cursor:pointer;display:flex;flex-direction:column;
+  align-items:center;gap:3px}
+.tabbar button svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.7}
+.tabbar button.on{color:var(--burgundy);background:rgba(165,92,77,.07)}
+:root{--barh:69px}
+main{padding-bottom:148px}
+.pop{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 4px}
+.pop button{font-size:12.5px;padding:7px 12px;border-radius:999px}
+.allbtn{width:100%;margin:2px 0 18px;font-size:13.5px;padding:11px}
+.mrow{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+.mrow:last-child{border-bottom:0}
+.mrow b{font-weight:600;color:var(--navy)}
+.mrow span{color:var(--muted);font-size:12px}
+.mrow .grow{flex:1}
+@media(min-width:900px){
+  .tabbar{justify-content:center;gap:6px;padding:6px 10px calc(6px + env(safe-area-inset-bottom))}
+  .tabbar button{flex:0 0 auto;flex-direction:row;gap:8px;font-size:13px;padding:8px 18px;border-radius:12px}
+  .tabbar button svg{width:18px;height:18px}
+  main{padding-bottom:126px}
+}
+
+.rep.on,.listen.on{background:var(--burgundy);color:#fff;border-color:var(--burgundy)}
+#stepbar .rep,#stepbar .listen{min-height:42px;padding:0 14px}
+#stepbar input{min-height:42px}
+#stepbar #prev,#stepbar #next{min-height:42px;min-width:52px}
+.sharednote{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0 2px;
+  font-size:13px;color:var(--muted);font-style:italic;line-height:1.5}
+.sharednote button{font-style:normal}
+#homefoot{max-width:1120px;margin:8px auto 34px;padding:0 16px;display:flex;flex-wrap:wrap;
+  gap:6px 18px;align-items:center;justify-content:center;font-size:12px;color:var(--muted)}
+#homefoot button{background:none;border:0;padding:6px 2px;color:var(--muted);font:inherit;
+  text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+#homefoot button:hover{color:var(--burgundy)}
+#homefoot .hfcred{flex-basis:100%;text-align:center;font-style:italic;margin-top:4px}
+.morebar{display:flex;align-items:center;justify-content:center;gap:8px;padding:18px 0 6px;color:var(--muted);font-size:12.5px}
+#movechip{position:fixed;left:12px;right:12px;bottom:calc(var(--barh,69px) + 74px);z-index:45;display:flex;gap:8px;align-items:center;
+  background:var(--navy);color:#fff;border-radius:14px;padding:10px 12px;font-size:13px;
+  box-shadow:0 10px 28px rgba(26,43,60,.28)}
+#movechip button{background:#fff;color:var(--navy);border:0;border-radius:9px;padding:7px 12px;font:inherit;font-size:12.5px;font-weight:600}
+#movechip .x{background:none;color:#cfd6dd;font-size:18px;padding:0 6px}
+@media(min-width:900px){#movechip{left:auto;right:24px;width:320px;bottom:24px}}
+
+#planEntry{margin:0 0 18px}
+#planEntry button{width:100%;text-align:left;border:1px solid var(--line);background:var(--paper);
+ border-radius:14px;padding:14px 16px;font:inherit;color:var(--navy);display:flex;align-items:center;gap:12px}
+#planEntry b{display:block;font-family:var(--serif);font-size:15.5px;letter-spacing:.01em}
+#planEntry span{display:block;font-size:12px;color:var(--muted,#615951);margin-top:2px}
+#plansSheet{position:fixed;inset:0;z-index:60;background:var(--paper);overflow:auto;padding:18px 16px 90px}
+#plansSheet[hidden]{display:none}
+#plansSheet h2{font-family:var(--serif);font-size:22px;margin:2px 0 4px;color:var(--navy)}
+#plansSheet .lede{font-size:13px;color:#4a4239;margin:0 0 16px;line-height:1.5}
+.pcard{border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px;background:#fff}
+.pcard h3{font-family:var(--serif);font-size:16.5px;margin:0 0 3px;color:var(--navy)}
+.pcard p{font-size:12.5px;color:#5c544c;margin:0 0 9px;line-height:1.45}
+.pbar{height:5px;background:#ece7e0;border-radius:99px;overflow:hidden;margin:0 0 8px}
+.pbar i{display:block;height:100%;background:var(--burgundy);width:0}
+.prow{display:flex;align-items:center;gap:10px;font-size:12px;color:#5c544c}
+.prow button{margin-left:auto;border:1px solid var(--navy);background:var(--navy);color:#fff;
+ border-radius:9px;padding:7px 13px;font:inherit;font-size:12.5px}
+.pday{display:flex;gap:10px;align-items:flex-start;padding:11px 0;border-bottom:1px solid var(--line)}
+.pday:last-child{border-bottom:0}
+.pday .n{font-family:var(--serif);color:var(--burgundy);font-size:13px;width:26px;flex:0 0 26px;padding-top:1px}
+.pday .t{flex:1;font-size:13.5px;line-height:1.45}
+.pday .t small{display:block;color:#6f675e;font-size:11.5px;margin-top:2px}
+.pday button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 10px;font:inherit;font-size:11.5px}
+.pday.done .t{color:#6f675e;text-decoration:line-through}
+.pday button.ok{background:#eef5ef;border-color:#b7d3bd;color:#2f6b43}
+.pclose{position:sticky;top:0;background:var(--paper);padding-bottom:8px;margin:-18px -16px 4px;padding:14px 16px 10px;
+ display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line)}
+.pclose button{border:0;background:none;font:inherit;font-size:13.5px;color:var(--burgundy);padding:0}
+
+/* UX25: comfort, orientation, follow-along */
+.card{scroll-margin-top:112px}
+#stepbar .in{gap:6px}
+#stepbar .lbl{font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+#stepbar #jump{width:56px;flex:0 0 56px}
+@media(max-width:400px){#stepbar #resume{display:none}}
+.pcard button:hover,.pday button:hover,#planEntry button:hover,#welcome button:hover{border-color:var(--burgundy)}
+.pcard button:hover{background:#8f4b3d}
+.card.playing{border-color:var(--playedging);box-shadow:0 0 0 2px var(--playring);background:var(--playbg)}
+.card.playing::before{content:"";position:absolute;left:-1px;top:16px;bottom:16px;width:3px;
+  border-radius:0 3px 3px 0;background:var(--playrule);opacity:.8}
+.card.playing .vnum{background:var(--vnum-bg);color:#8f4b3d;font-weight:600}
+#welcome{position:fixed;inset:0;z-index:80;background:rgba(16,26,36,.66);backdrop-filter:blur(2px);display:flex;align-items:flex-end;padding:0}
+#welcome[hidden]{display:none}
+#welcome .wb{position:relative;background:var(--paper);width:100%;max-width:560px;margin:0 auto;border-radius:18px 18px 0 0;padding:22px 20px calc(24px + env(safe-area-inset-bottom))}
+#welcome h2{font-family:var(--serif);font-size:23px;margin:0 0 6px;color:var(--navy);line-height:1.25}
+#welcome p{font-size:13.5px;color:#4a4239;margin:0 0 16px;line-height:1.55}
+#welcome button{width:100%;text-align:left;border:1px solid var(--line);background:#fff;border-radius:12px;
+ padding:14px 15px;font:inherit;margin-bottom:9px;color:var(--navy);display:block}
+#welcome button b{display:block;font-size:14.5px;margin-bottom:2px}
+#welcome button span{font-size:12px;color:#544c44}
+#welcome .wcredit{margin:12px 0 0;font-size:11.5px;color:var(--muted);text-align:center;line-height:1.5}
+#welcome .wskip{border:0;background:none;color:#6f675e;font-size:12.5px;text-align:center;padding:6px}
+#offbar{position:fixed;left:0;right:0;top:0;z-index:70;background:#3b2a22;color:#f7efe9;font-size:12px;
+ text-align:center;padding:7px 12px;display:none}
+#offbar.on{display:block}
+@media(prefers-reduced-motion:reduce){.card.playing{box-shadow:none}}
+
+/* UX27 */
+@keyframes shimmer{0%{background-position:-320px 0}100%{background-position:320px 0}}
+.sk{border:1px solid var(--line);border-radius:12px;padding:16px;margin:0 0 14px;background:#fff}
+.sk i{display:block;height:11px;border-radius:6px;margin-bottom:9px;
+ background:linear-gradient(90deg,#efeae3 25%,#f7f4ef 37%,#efeae3 63%);background-size:640px 100%;animation:shimmer 1.25s linear infinite}
+.sk i:nth-child(1){width:46%;height:15px}
+.sk i:nth-child(2){width:92%}.sk i:nth-child(3){width:86%}.sk i:nth-child(4){width:64%}
+#tafsirChip{position:fixed;right:14px;bottom:calc(74px + env(safe-area-inset-bottom));z-index:45;
+ border:1px solid var(--line);background:var(--paper);color:var(--navy);border-radius:999px;
+ padding:9px 14px;font:inherit;font-size:12.5px;box-shadow:0 4px 14px rgba(26,43,60,.13);display:none}
+#tafsirChip.on{display:block}
+.ch .off{font-size:10.5px;letter-spacing:.04em;text-transform:uppercase;color:#5c7a63;margin-left:6px}
+@media(prefers-reduced-motion:reduce){.sk i{animation:none;background:#efeae3}}
+
+/* three screens: phone, laptop, wide web */
+@media(min-width:900px){
+  #plansSheet{padding:26px 32px 60px}
+  #plansSheet h2,#plansSheet .lede,#plansBody{max-width:760px;margin-left:auto;margin-right:auto}
+  #plansBody{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+  #plansBody h2,#plansBody .lede{grid-column:1/-1}
+  .pcard{margin-bottom:0}
+  .pday{padding:13px 0}
+  #tafsirChip{right:26px;bottom:22px;font-size:13.5px;padding:11px 17px}
+  #planEntry button{padding:16px 18px}
+  #welcome{align-items:center}
+  #welcome .wb{border-radius:18px;margin:0 auto;box-shadow:0 20px 60px rgba(20,30,40,.28)}
+}
+@media(min-width:1280px){
+  #plansSheet{padding:34px 48px 70px}
+  #plansBody{max-width:980px;grid-template-columns:1fr 1fr 1fr}
+}
+
+@media(min-width:1000px){
+  .ayah{font-size:33px;line-height:2.08;padding:18px 20px}
+  #reader .card{padding:22px 24px}
+  .card p{font-size:18px;line-height:1.66;max-width:620px}
+}
+@media(min-width:900px){
+  .pcard{transition:border-color .18s ease, box-shadow .18s ease, transform .18s ease}
+  .pcard:hover{border-color:#d9cfc2;box-shadow:0 8px 22px rgba(26,43,60,.09);transform:translateY(-1px)}
+  .ch:hover{background:#fbf8f3}
+}
+
+/* readable secondary text at small sizes */
+header .mark small,.meta .pill,.pcard p,.pday .t small,.lede,#welcome button span{color:#57504a}
+
+/* keep the intro to a comfortable reading measure too */
+.intro p, .intro li{max-width:600px}
+
+/* one obvious primary action on the home screen */
+#welcome button[data-w="vod"]{background:#8C4A3B;border-color:#8C4A3B;color:#fff}
+#welcome button[data-w="vod"] b{color:#fff}
+#welcome button[data-w="vod"] span{color:#F9EFEB}
+
+#welcome .wx{position:absolute;right:10px;top:6px;width:38px;height:38px;border:0;background:none;
+ font-size:24px;line-height:1;color:#4a4239;cursor:pointer;border-radius:10px}
+#welcome .wx:hover{background:#efe7dc}
+#welcome .wcredit{margin:12px 0 0;font-size:11.5px;color:var(--muted);text-align:center;line-height:1.5}
+#welcome .wskip{background:#fff;border:1px solid var(--line);text-align:center;color:#4a4239;font-size:13px;padding:12px}
+
+/* r66: reachable tap targets (>=44px) on touch screens */
+@media (max-width: 900px), (pointer: coarse){
+  #stepbar button, #stepbar .rep, #stepbar .listen, #stepbar input, #stepbar #go, #stepbar #prev, #stepbar #next,
+  .pclose button, #welcome .wskip, .hero .go button, .panel .sheet .top button{
+    min-height: 44px;
+  }
+  .pclose button{display:inline-flex;align-items:center;padding:0 8px}
+  #stepbar #prev, #stepbar #next{min-width:58px}
+  .hero .go button{padding:10px 14px}
+  #welcome .wskip{display:flex;align-items:center;justify-content:center;width:100%}
+  .vhead .small, .ayah .small, .endcard .small, .row .small{min-height:44px;padding:10px 12px;font-size:12.5px}
+  #homefoot a, #homefoot button{min-height:44px;display:inline-flex;align-items:center;padding:0 6px}
+  .searchwrap input, #q, #cq, #jump{min-height:44px}
+  .chip, .refchip{min-height:44px;display:inline-flex;align-items:center}
+}
+
+/* PC layout: reading column only. Bars and the chapter list stay as the app builds them. */
+@media(min-width:861px){
+  main:has(#view-read:not([hidden])){grid-template-columns:minmax(0,1fr) !important;max-width:840px}
+  main:has(#view-read:not([hidden])) #reader{width:100%;max-width:720px;margin:0 auto;padding-top:24px}
+  #view-chapters #nav{display:block;width:100%;max-width:840px;margin:0 auto;border-right:0;position:static}
+  .card p{font-size:19px;line-height:1.78}
+}
+
+
+/* r72 · the chapters browser */
+#view-chapters{padding-top:0}
+#view-chapters .chapbar{position:sticky;top:var(--headh,0px);z-index:22;background:var(--ivory);
+  max-width:980px;margin:0 auto;padding:10px 16px 9px;border-bottom:1px solid var(--line)}
+#view-chapters #cq{width:100%;font:inherit;font-size:15px;min-height:46px;padding:11px 14px;
+  border-radius:12px;border:1px solid var(--line);background:var(--paper);color:var(--body)}
+#view-chapters #cq:focus{outline:2px solid rgba(165,92,77,.30);outline-offset:1px;border-color:var(--burgundy)}
+.cchips{display:flex;gap:7px;overflow-x:auto;padding:9px 0 1px;scrollbar-width:none}
+.cchips::-webkit-scrollbar{display:none}
+.cchips button{flex:0 0 auto;font:inherit;font-size:12.5px;line-height:1;padding:8px 12px;border-radius:999px;
+  border:1px solid var(--line);background:none;color:var(--muted);cursor:pointer;white-space:nowrap}
+.cchips button.on{background:var(--navy);border-color:var(--navy);color:var(--paper)}
+body.dark .cchips button.on{background:var(--burgundy);border-color:var(--burgundy);color:#12171C}
+#crecent,#cpicks,#ccount{max-width:980px;margin:0 auto;padding:0 16px}
+#crecent{display:flex;gap:8px;overflow-x:auto;padding-top:12px;scrollbar-width:none}
+#crecent::-webkit-scrollbar{display:none}
+#cpicks{display:flex;gap:7px;flex-wrap:wrap;padding-top:8px}
+#cpicks .pick{font:inherit;font-size:12.5px;padding:8px 12px;border-radius:999px;border:1px solid var(--line);
+  background:none;color:var(--body);cursor:pointer}
+#ccount{font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding-top:16px}
+#ccount:empty{display:none}
+.rcard{flex:0 0 auto;display:flex;align-items:center;gap:10px;border:1px solid var(--line);background:var(--paper);
+  border-radius:12px;padding:9px 13px;font:inherit;color:var(--body);cursor:pointer;max-width:100%}
+.rcard .rc-t{text-align:left}
+.rcard b{display:block;font-size:13.5px;line-height:1.25}
+.rcard small{display:block;font-size:11px;color:var(--muted);line-height:1.35}
+.rcard .rc-n{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--ivory);
+  color:var(--burgundy);font-size:11.5px;font-weight:600;flex:0 0 auto}
+#view-chapters #nav{display:block;width:100%;max-width:980px;margin:0 auto;border:0;position:static;
+  padding:2px 16px 24px;max-height:none;overflow:visible}
+.ch2{display:grid;grid-template-columns:38px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;
+  text-align:left;border:0;border-bottom:1px solid var(--line);background:none;border-radius:0;
+  padding:11px 6px;margin:0;font:inherit;color:var(--body);cursor:pointer;box-shadow:none;
+  -webkit-tap-highlight-color:rgba(165,92,77,.10)}
+.ch2:active{background:rgba(165,92,77,.06)}
+.ch2 .num{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--ivory);
+  color:var(--burgundy);font-size:12px;font-weight:600;font-variant-numeric:tabular-nums;position:relative}
+body.dark .ch2 .num{background:#20282F}
+.ch2 .txt{min-width:0}
+.ch2 .txt b{display:block;font-size:15.5px;line-height:1.3}
+.ch2 .txt small{display:block;font-size:12px;color:var(--muted);line-height:1.4;margin-top:1px}
+.ch2 .ar{font-family:var(--arabic);font-size:20px;line-height:1.6;color:var(--navy);white-space:nowrap;padding-left:2px}
+body.dark .ch2 .ar{color:#E8EDF2}
+.ch2.active .num{background:var(--burgundy);color:#FFF}
+body.dark .ch2.active .num{background:var(--burgundy);color:#12171C}
+.ch2.active .txt b{color:var(--burgundy)}
+.ch2 .num.done::after{content:"\2713";position:absolute;transform:translate(15px,-13px);font-size:9px;color:var(--burgundy)}
+@media(max-width:359px){.ch2 .ar{display:none}}
+@media(min-width:900px){
+  #view-chapters #nav{display:grid !important;grid-template-columns:repeat(2,minmax(0,1fr));
+    column-gap:34px;align-items:start;max-width:980px}
+  .ch2{min-height:66px}
+}
+@media(min-width:1300px){
+  #view-chapters #nav{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+
+/* when a chapter is open, the front page gets out of the way */
+body.reading #hero, body.reading #homefoot, body.reading #planEntry{display:none}
+body.reading #reader{padding-top:10px}
+
+/* the reading controls and the header search do not belong on the chapter browser */
+body:has(#view-chapters:not([hidden])) #stepbar{display:none}
+body:has(#view-chapters:not([hidden])) .searchwrap{display:none}
+body:has(#view-chapters:not([hidden])) main{padding-bottom:88px}
+
+/* r75: the reading bar and the verse buttons, fixed for phones */
+
+/* Verse header: number on the left, five quiet actions on one line.
+   Everything is a 44px target but visually light. Card/Copy tuck under "More" widths only if truly narrow. */
+.vhead{flex-wrap:nowrap;gap:6px}
+.vhead .sp{flex:1 1 0;min-width:0}
+.vhead .small, .ayah .small, .card .vhead button{
+  min-height:40px;padding:0 10px;font-size:12.5px;border-radius:10px;white-space:nowrap;
+  display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto}
+@media(max-width:520px){
+  .vhead{flex-wrap:wrap;row-gap:8px}
+  .vhead .vnum{flex:0 0 auto}
+  .vhead .sp{display:none}
+  /* number sits alone on the first line's left; the six buttons share an even grid under it */
+  .vhead{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+  .vhead .vnum{grid-column:1 / -1;justify-self:start;margin-bottom:2px}
+  .vhead .small, .card .vhead button{padding:0 2px;min-height:42px;font-size:12px;width:100%}
+}
+
+/* Reading bar: two rows on phones.
+   Row 1  Prev  Ayah 1 of 83  Next
+   Row 2  jump box + Go   Resume   Repeat   Listen   */
+#stepbar{padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px))}
+#stepbar .in{flex-wrap:wrap;gap:8px;row-gap:8px}
+#stepbar #prev, #stepbar #next{flex:0 0 auto}
+#stepbar .lbl{flex:1 1 auto;text-align:center;font-size:12.5px;white-space:nowrap;overflow:visible;text-overflow:clip}
+#stepbar .in .grow{display:none}
+#stepbar #jump{flex:0 0 64px;width:64px}
+#stepbar #go{flex:0 0 auto}
+#stepbar #resume{display:inline-flex !important}
+#stepbar .rep, #stepbar .listen{flex:0 0 auto}
+@media(max-width:700px){
+  #stepbar .in{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center}
+  #stepbar #prev{grid-column:1;grid-row:1}
+  #stepbar .lbl{grid-column:2;grid-row:1}
+  #stepbar #next{grid-column:3;grid-row:1}
+  /* second row spans all three columns as its own flex line */
+  #stepbar .row2{grid-column:1 / -1;grid-row:2;display:flex;gap:8px;align-items:center;min-width:0}
+  #stepbar .row2 #jump{flex:0 0 60px;width:60px}
+  #stepbar .row2 #go{flex:0 0 auto}
+  #stepbar .row2 #resume{flex:1 1 0;min-width:0}
+  #stepbar .row2 .rep, #stepbar .row2 .listen{flex:1 1 0;min-width:0;padding:0 8px}
+}
+#stepbar .listen{background:var(--navy);color:var(--paper);border-color:var(--navy)}
+body.dark #stepbar .listen{background:var(--burgundy);color:#12171C;border-color:var(--burgundy)}
+#stepbar .listen.on{background:var(--burgundy);border-color:var(--burgundy);color:#fff}
+
+/* More room at the bottom so the last verse is never hidden by the two-row bar */
+main{padding-bottom:210px}
+@media(min-width:861px){ main{padding-bottom:150px} }
+
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <div class="mark">Bayan<small>Tafsir Ibn Kathir · 114 chapters</small></div>
+    <div class="grow"></div>
+    <label class="searchwrap">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="Search a chapter, a verse or a word" aria-label="Search chapters and verses">
+    </label>
+    <button id="btnList" title="Chapters" hidden>Chapters</button>
+    <button id="btnTopics" hidden>Topics</button>
+    <button id="btnQuiz" hidden>Quiz</button>
+    <button id="btnSaved" hidden>Saved</button>
+    <button id="btnSize" title="Text size" hidden>A+</button>
+    <button id="btnDark" title="Dark mode" hidden>Dark</button>
+    <span class="planchip" id="planchip" title="Daily reading plan"></span>
+  </div>
+  <div class="prog"><i id="prog"></i></div>
+</header>
+
+<main>
+  <section id="view-read">
+<div id="planEntry"></div>
+    <div id="hero"></div>
+    <div id="homefoot"></div>
+    <section id="reader">
+      <div id="loading" class="empty"><span class="spin"></span> Loading chapter</div>
+    </section>
+  </section>
+  <section id="view-chapters" hidden>
+    <div class="chapbar">
+      <input id="cq" type="search" placeholder="Find a chapter: name, meaning or number" aria-label="Find a chapter">
+      <div class="cchips" role="group" aria-label="Filter chapters">
+        <button data-cf="all" class="on">All 114</button>
+        <button data-cf="Meccan">Meccan</button>
+        <button data-cf="Medinan">Medinan</button>
+        <button data-cf="short">Short chapters</button>
+      </div>
+    </div>
+    <div id="crecent" hidden></div>
+    <div id="cpicks" aria-label="Most opened chapters"></div>
+    <div id="ccount"></div>
+    <nav id="nav" aria-label="Chapters"></nav>
+  </section>
+</main>
+
+<div id="plansSheet" hidden>
+  <div class="pclose"><button id="plansBack">&larr; Close</button><span id="plansCrumb" style="font-size:12px;color:#6f675e"></span></div>
+  <div id="plansBody"></div>
+</div>
+
+<div class="tabbar" role="tablist">
+  <button data-tab="read" class="on" role="tab" aria-selected="true" title="Home, your reading">
+    <svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"/><path d="M5.5 9.5V21h13V9.5"/></svg>Home</button>
+  <button data-tab="chapters" role="tab" aria-selected="false" title="All 114 chapters">
+    <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Chapters</button>
+  <button data-tab="quiz" role="tab" aria-selected="false" title="Guess the surah">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 015 .5c0 1.5-2.5 1.8-2.5 3.5"/><path d="M12 17h.01"/></svg>Quiz</button>
+  <button data-tab="saved" role="tab" aria-selected="false" title="Bookmarks and notes">
+    <svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg>Saved</button>
+  <button data-tab="more" role="tab" aria-selected="false" title="Settings and the app">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg>More</button>
+</div>
+
+<div id="stepbar">
+  <div class="in">
+    <button id="prev" title="Previous ayah">Prev</button>
+    <span class="lbl" id="pos">Ayah 1</span>
+    <button id="next" title="Next ayah">Next</button>
+    <input id="jump" type="number" min="1" inputmode="numeric" aria-label="Jump to ayah">
+    <button id="go">Go</button>
+    <span class="grow"></span>
+    <button id="resume" title="Continue where you stopped">Resume</button>
+  </div>
+</div>
+
+<div class="panel" id="panel"><div class="sheet">
+  <div class="top"><h2 id="ptitle">Panel</h2><button id="pclose">Close</button></div>
+  <div class="body" id="pbody"></div>
+</div></div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+"use strict";
+const BASE = "";
+const DB = "tafsir", STORE = "tafsir-v4";
+const LS = { last:"h12-last", marks:"h12-marks", notes:"h12-notes", dark:"h12-dark", size:"h12-size", plan:"h12-plan", tag:"h12-tag" };
+const $ = s => document.querySelector(s);
+const el = (t, c, h) => { const n = document.createElement(t); if (c) n.className = c; if (h != null) n.innerHTML = h; return n; };
+const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const getLS = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } };
+const setLS = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+
+let INDEX = null, CUR = null, CUR_N = 0, CUR_VERSE = 1, CHAPTERS = {};
+
+/* ---------- storage ---------- */
+function idb() {
+  return new Promise((res, rej) => {
+    const r = indexedDB.open(DB, 2);
+    r.onupgradeneeded = () => { const db = r.result; if (!db.objectStoreNames.contains(STORE)) db.createObjectStore(STORE); };
+    r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error);
+  });
+}
+async function cacheGet(key) {
+  try { const db = await idb();
+    return await new Promise(res => { const t = db.transaction(STORE, "readonly").objectStore(STORE).get(key);
+      t.onsuccess = () => res(t.result || null); t.onerror = () => res(null); });
+  } catch (e) { return null; }
+}
+async function cachePut(key, val) {
+  try { const db = await idb();
+    const t = db.transaction(STORE, "readwrite"); t.objectStore(STORE).put(val, key);
+    return new Promise(res => { t.oncomplete = res; t.onerror = res; });
+  } catch (e) {}
+}
+
+/* ---------- data ---------- */
+const BUILD="2026-11-17-r79";
+async function getIndex() {
+  if (INDEX) return INDEX;
+  const cached = await cacheGet("index");
+  if (cached) { INDEX = cached; }
+  try {
+    const r = await fetch("index.json?b=" + BUILD, { cache: "no-cache" });
+    const j = await r.json();
+    if (!cached || cached.version !== j.version) { INDEX = j; cachePut("index", j); }
+  } catch (e) { if (!INDEX) throw e; }
+  return INDEX;
+}
+async function getChapter(n) {
+  if (CHAPTERS[n]) return CHAPTERS[n];
+  const key = "s" + String(n).padStart(3, "0");
+  let cached = null;
+  try { cached = await cacheGet(key); } catch (e) {}
+  if (cached && cached.sections && cached.sections.length) { CHAPTERS[n] = cached; return cached; }
+  const pull = async (bust) => {
+    const url = "chapters/" + key + ".json?b=" + BUILD + (bust ? "&r=" + Date.now() : "");
+    const r = await fetch(url, { cache: bust ? "reload" : "no-cache" });
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    const j = await r.json();
+    if (!j || !j.sections || !j.sections.length) throw new Error("empty chapter");
+    return j;
+  };
+  try {
+    const j = await pull(false);
+    CHAPTERS[n] = j; cachePut(key, j);
+  } catch (e) {
+    const j = await pull(true);
+    CHAPTERS[n] = j; cachePut(key, j);
+  }
+  return CHAPTERS[n];
+}
+
+/* ---------- ui helpers ---------- */
+let toastT = null;
+function toast(msg) {
+  const t = $("#toast"); t.textContent = msg; t.classList.add("show");
+  clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("show"), 1900);
+}
+function openPanel(title, build) {
+  $("#ptitle").textContent = title;
+  const b = $("#pbody"); b.innerHTML = "";
+  build(b);
+  $("#panel").classList.add("open");
+}
+function closePanel() { $("#panel").classList.remove("open"); }
+$("#pclose").onclick = closePanel;
+$("#panel").onclick = e => { if (e.target.id === "panel") closePanel(); };
+document.addEventListener("keydown", e => { if (e.key === "Escape") closePanel(); });
+
+/* ---------- chapter list ---------- */
+function renderList(filter) {
+  const nav = $("#nav");
+  if (!nav) return;
+  if (!INDEX || !INDEX.surahs) return;
+  nav.innerHTML = "";
+  const f = (filter || "").trim().toLowerCase();
+  const list = (INDEX.surahs || []).filter(s =>
+    !f || s.name.toLowerCase().includes(f) || String(s.n) === f);
+  if (!list.length) { nav.appendChild(el("div", "empty", "No chapter by that name. Searching the text of the Quran below.")); return; }
+  list.forEach(s => {
+    const b = el("button", "ch" + (s.n === CUR_N ? " active" : ""));
+    b.innerHTML = '<b>' + s.n + '</b><span>' + esc(s.name) + '</span><em>' + s.verses + 'v</em>';
+    b.onclick = () => { document.body.classList.remove("listmode"); loadChapter(s.n); };
+    nav.appendChild(b);
+  });
+}
+
+/* ---------- reader ---------- */
+function verseIndex(ch) {
+  const out = [];
+  (ch.sections || []).forEach((sec, i) => { if (Number.isInteger(sec.verse)) out.push({ v: sec.verse, i }); });
+  return out;
+}
+function renderChapter(ch) {
+  const r = $("#reader"); r.innerHTML = "";
+  const head = el("div", "surahhead");
+  head.innerHTML = '<h1>' + esc(ch.name) + '</h1><div class="meta">' +
+    '<span class="pill">Chapter ' + ch.surah + '</span>' +
+    '<span class="pill">' + (Object.keys(ch.arabic || {}).length || ch.sections.filter(s => Number.isInteger(s.verse)).length) + ' verses</span>' +
+    (ch.pages ? '<span class="pill">' + ch.pages + ' tafsir pages</span>' : '') +
+    ((ch.gaps && ch.gaps.length) ? '<span class="pill">' + ch.gaps.length + ' verse gap</span>' : '') +
+    '</div>';
+  r.appendChild(head);
+
+  // Build the nodes once, but only put the first stretch into the page.
+  // Long chapters used to put every commentary card in the DOM at once
+  // (Al-Baqarah was 286 cards and 5,000+ nodes on a phone).
+  const queue = [];
+  (ch.sections || []).forEach(sec => {
+    if (Number.isInteger(sec.verse)) {
+      queue.push(verseCard(ch, sec));
+    } else if ((sec.text || "").trim()) {
+      const det = document.createElement("details");
+      det.className = "intro";
+      const sum = document.createElement("summary");
+      sum.textContent = "About this surah";
+      det.appendChild(sum);
+      (sec.text || "").split(/\n{2,}/).forEach(p => { if (p.trim()) det.appendChild(el("p", null, esc(p.trim()))); });
+      queue.push(det);
+    }
+  });
+  queue.push(endCard(ch));
+
+  const CHUNK = 30;
+  let sentinel = el("div", "morebar");
+  sentinel.innerHTML = '<span class="spin"></span> Loading the next verses';
+  r.appendChild(sentinel);
+  const io = new IntersectionObserver((es) => {
+    if (es.some(e => e.isIntersecting)) pump();
+  }, { rootMargin: "900px 0px" });
+  io.observe(sentinel);
+
+  function pump(n) {
+    let added = 0;
+    while (queue.length && added < (n || CHUNK)) {
+      const node = queue.shift();
+      r.insertBefore(node, sentinel);
+      if (node.classList && node.classList.contains("card")) verseObserver.observe(node);
+      added++;
+    }
+    if (!queue.length) {
+      io.disconnect();
+      if (sentinel.parentElement) sentinel.remove();
+    }
+  }
+  window.renderUpTo = function (verse) {
+    let guard = 0;
+    while (!document.getElementById("v" + verse) && queue.length && guard < 400) { pump(40); guard++; }
+  };
+  pump(CHUNK);
+  CUR_VERSE = 1;
+  updatePos();
+}
+function verseCard(ch, sec) {
+  const v = sec.verse;
+  const card = el("article", "card");
+  card.dataset.verse = v; card.id = "v" + v;
+  const head = el("div", "vhead");
+  head.innerHTML = '<span class="vnum">' + v + '</span><span class="sp"></span>';
+  const bm = el("button", "small", isMarked(ch.surah, v) ? "Saved" : "Save");
+  if (isMarked(ch.surah, v)) bm.classList.add("on");
+  bm.onclick = () => { toggleMark(ch.surah, v); bm.textContent = isMarked(ch.surah, v) ? "Saved" : "Save";
+    bm.classList.toggle("on", isMarked(ch.surah, v)); toast(isMarked(ch.surah, v) ? "Saved to bookmarks" : "Bookmark removed");
+    if (typeof paintTagChips === "function") paintTagChips(); };
+  const nt = el("button", "small", "Note");
+  nt.onclick = () => {
+    const box = card.querySelector(".note");
+    box.style.display = box.style.display === "block" ? "none" : "block";
+    if (box.style.display === "block") box.querySelector("textarea").focus();
+  };
+  const sh = el("button", "small", "Share");
+  sh.onclick = () => shareVerse(ch, v);
+  const cp = el("button", "small", "Copy");
+  cp.onclick = async () => {
+    const body = [(ch.name + " " + ch.surah + ":" + v), arabic || "", (sec.text || "").slice(0, 500)].filter(Boolean).join("\n\n");
+    const ok = await copyText(body);
+    toast(ok ? "Copied to clipboard" : "Copy is blocked here. Long press the commentary to copy it.");
+  };
+  const pl = el("button", "small play", "Play");
+  pl.onclick = () => playVerse(ch, v);
+  const cd = el("button", "small", "Card");
+  cd.onclick = () => shareCard(ch, v);
+  head.appendChild(bm); head.appendChild(nt); head.appendChild(pl); head.appendChild(sh); head.appendChild(cd); head.appendChild(cp);
+  card.appendChild(head);
+  const trow = el("div", "tags");
+  function paintTagChips() {
+    trow.innerHTML = "";
+    if (!isMarked(ch.surah, v)) { trow.style.display = "none"; return; }
+    trow.style.display = "flex";
+    const cur = tagOf(ch.surah, v);
+    TAGS.forEach(t => {
+      const b = el("button", cur === t ? "on" : "", t);
+      b.onclick = () => { setTag(ch.surah, v, cur === t ? "" : t); toast(cur === t ? "Tag removed" : "Filed under " + t); paintTagChips(); };
+      trow.appendChild(b);
+    });
+  }
+  paintTagChips();
+  card.appendChild(trow);
+
+  const arabic = (ch.arabic || {})[String(v)];
+  if (arabic) {
+    const a = el("div", "ayah");
+    a.setAttribute("dir", "rtl"); a.setAttribute("lang", "ar");
+    a.textContent = arabic;
+    card.appendChild(a);
+  }
+  if (sec.shared) {
+    const sn = el("div", "sharednote");
+    sn.appendChild(el("span", null, "The abridged tafsir discusses this ayah together with ayah " + sec.shared + "."));
+    const goB = el("button", "refchip", "Read that passage");
+    goB.onclick = () => gotoVerse(sec.shared);
+    sn.appendChild(goB);
+    card.appendChild(sn);
+  }
+  if (!(Array.isArray(sec.parts) && sec.parts.length) && Array.isArray(sec.q) && sec.q.length) {
+    const rel = el("div", "rel");
+    rel.appendChild(el("div", "rellab", "Verses quoted in this passage"));
+    sec.q.forEach(ref => {
+      const vv = +String(ref).split(":")[1];
+      const ar = (ch.arabic || {})[String(vv)] || "";
+      const row = el("div", "relrow");
+      row.innerHTML = '<button class="refchip">' + esc(ref) + '</button><span class="relar" dir="rtl" lang="ar">' + esc(ar) + '</span>';
+      const chip = row.querySelector("button");
+      chip.onclick = () => gotoVerse(vv);
+      rel.appendChild(row);
+    });
+    card.appendChild(rel);
+  }
+  if (Array.isArray(sec.parts) && sec.parts.length) {
+    const wrap = el("div", "parts");
+    sec.parts.forEach((pt, i) => {
+      const d = document.createElement("details");
+      d.className = "part";
+      if (sec.parts.length === 1 || (pt.text || "").length < 600) d.open = true;
+      const sm = document.createElement("summary");
+      sm.textContent = pt.title;
+      const len = (pt.text || "").length;
+      if (len >= 600) sm.appendChild(el("em", null, " " + Math.max(1, Math.round(len / 1000)) + " min"));
+      d.appendChild(sm);
+      (pt.text || "").split(/\n{2,}/).forEach(p => { if (p.trim()) d.appendChild(el("p", null, esc(p.trim()))); });
+      if (Array.isArray(pt.q) && pt.q.length) {
+        const rr = el("div", "rel");
+        rr.appendChild(el("div", "rellab", "Verses quoted here"));
+        pt.q.forEach(ref => {
+          const vv = +String(ref).split(":")[1];
+          const row = el("div", "relrow");
+          row.innerHTML = '<button class="refchip">' + esc(ref) + '</button><span class="relar" dir="rtl" lang="ar">' + esc((ch.arabic || {})[String(vv)] || "") + '</span>';
+          row.querySelector("button").onclick = () => gotoVerse(vv);
+          rr.appendChild(row);
+        });
+        d.appendChild(rr);
+      }
+      wrap.appendChild(d);
+    });
+    card.appendChild(wrap);
+  } else {
+    (sec.text || "").split(/\n{2,}/).forEach(p => { if (p.trim()) card.appendChild(el("p", null, esc(p.trim()))); });
+  }
+
+  const note = el("div", "note");
+  const ta = el("textarea");
+  ta.placeholder = "Your note on this verse";
+  ta.value = (getNotes(ch.surah)[v]) || "";
+  ta.addEventListener("input", () => setNote(ch.surah, v, ta.value));
+  note.appendChild(ta); card.appendChild(note);
+  return card;
+}
+
+/* ---------- marks ---------- */
+function allMarks() { return getLS(LS.marks, {}); }
+function isMarked(s, v) { const m = allMarks(); return !!(m[s] && m[s].includes(v)); }
+function toggleMark(s, v) {
+  const m = allMarks(); m[s] = m[s] || [];
+  const i = m[s].indexOf(v);
+  if (i >= 0) m[s].splice(i, 1); else m[s].push(v);
+  if (!m[s].length) delete m[s];
+  setLS(LS.marks, m);
+}
+function getNotes(s) { return getLS(LS.notes, {})[s] || {}; }
+function setNote(s, v, text) {
+  const n = getLS(LS.notes, {}); n[s] = n[s] || {};
+  if (text.trim()) n[s][v] = text; else delete n[s][v];
+  if (!Object.keys(n[s]).length) delete n[s];
+  setLS(LS.notes, n);
+}
+
+/* ---------- verse nav ---------- */
+function updatePos() {
+  if (!CUR) return;
+  const vi = verseIndex(CUR);
+  const total = vi.length ? vi[vi.length - 1].v : 0;
+  const i = vi.findIndex(x => x.v === CUR_VERSE);
+  $("#pos").textContent = "Ayah " + CUR_VERSE + (total ? " of " + total : "");
+  $("#jump").max = total;
+  $("#prev").disabled = i <= 0;
+  $("#next").disabled = i < 0 || i >= vi.length - 1;
+}
+function topOffset(){
+  const hd = document.querySelector("header");
+  return Math.round((hd ? hd.getBoundingClientRect().height : 64) + 14);
+}
+function gotoVerse(v, quiet) {
+  if (!CUR) return;
+  if (window.renderUpTo) window.renderUpTo(v);
+  READ_TICKS += 1;
+  if (READ_TICKS >= 3) armExitGuard();
+  const node = document.getElementById("v" + v);
+  const vi = verseIndex(CUR);
+  if (!node) { if (!quiet) toast("No commentary for ayah " + v); return; }
+  CUR_VERSE = v;
+  tickRead(CUR.surah, v);
+  document.querySelectorAll(".card.hit").forEach(c => c.classList.remove("hit"));
+  node.classList.add("hit");
+  const gy = node.getBoundingClientRect().top + window.scrollY - topOffset();
+  window.scrollTo({ top: Math.max(0, gy), behavior: "smooth" });
+  updatePos(); setProgress(CUR.surah, v);
+  $("#jump").value = v;
+}
+function stepVerse(d) {
+  if (!CUR) return;
+  const vi = verseIndex(CUR).map(x => x.v);
+  const i = vi.indexOf(CUR_VERSE);
+  const n = vi[i + d];
+  if (n != null) gotoVerse(n);
+}
+function setProgress(s, v) { setLS(LS.last, { n: s, verse: v, at: Date.now() }); }
+
+/* ---------- share ---------- */
+function legacyCopy(t) {
+  try {
+    const ta = document.createElement("textarea");
+    ta.value = t; ta.setAttribute("readonly", "");
+    ta.style.position = "fixed"; ta.style.top = "0"; ta.style.left = "0";
+    ta.style.opacity = "0"; ta.style.pointerEvents = "none";
+    document.body.appendChild(ta);
+    ta.select(); ta.setSelectionRange(0, t.length);
+    const ok = document.execCommand("copy");
+    document.body.removeChild(ta);
+    return ok;
+  } catch (e) { return false; }
+}
+async function copyText(t) {
+  if (navigator.clipboard && window.isSecureContext) {
+    try { await navigator.clipboard.writeText(t); return true; } catch (e) {}
+  }
+  return legacyCopy(t);
+}
+async function shareVerse(ch, v) {
+  const arabic = (ch.arabic || {})[String(v)] || "";
+  const sec = (ch.sections || []).find(s => s.verse === v) || {};
+  const plain = (sec.text || "").replace(/\s+/g, " ").slice(0, 320);
+  const title = ch.name + " " + ch.surah + ":" + v;
+  const text = title + "\n\n" + arabic + "\n\n" + plain + "\u2026\n\nBayan, the tafsir you can actually read\n" + APP_URL;
+  if (navigator.share) {
+    try { await navigator.share({ title: title, text: text }); return; }
+    catch (e) { if (e && e.name === "AbortError") return; }
+  }
+  const ok = await copyText(text);
+  toast(ok ? "Copied to clipboard" : "Copy is blocked here. Long press the commentary to copy it.");
+}
+
+/* ---------- recitation ---------- */
+const APP_URL = "https://bayan.fihr-ai.workers.dev/";
+const PLATFORMS = "Android, iPhone, PC and the web";
+const AUDIO_BASE = "https://everyayah.com/data/Alafasy_128kbps/";
+let audioEl = null, audioKey = null;
+const pad3 = n => String(n).padStart(3, "0");
+function verseList(ch) { return verseIndex(ch).map(x => x.v); }
+function nextVerseOf(ch, v) { const a = verseList(ch); const i = a.indexOf(v); return i >= 0 ? a[i + 1] : null; }
+function paintPlay() {
+  document.querySelectorAll("#reader .card").forEach(c => {
+    const b = c.querySelector(".acts .play"); if (!b) return;
+    const on = audioKey === (CUR_N + ":" + c.dataset.verse) && audioEl && !audioEl.paused;
+    b.textContent = on ? "Stop" : "Play";
+    b.classList.toggle("on", !!on);
+  });
+}
+function stopAudio() { LISTEN = false; paintListen(); if (audioEl) { try { audioEl.pause(); } catch (e) {} } audioKey = null; paintPlay(); hideMoveChip(); }
+function playVerse(ch, v) {
+  const key = ch.surah + ":" + v;
+  if (audioKey !== key && !(audioEl && audioEl.src && audioEl.src.endsWith(pad3(ch.surah) + pad3(v) + ".mp3"))) repeatCount = 0;
+  if (audioKey === key && audioEl && !audioEl.paused) { stopAudio(); return; }
+  if (!audioEl) {
+    audioEl = new Audio(); audioEl.preload = "none";
+    audioEl.addEventListener("ended", () => {
+      const here = audioKey; audioKey = null; paintPlay();
+      if (!here) return;
+      const vv = +here.split(":")[1];
+      if (LISTEN) {
+        const nx = nextVerseOf(ch, vv);
+        if (nx) { playVerse(ch, nx); }
+        else { LISTEN = false; paintListen(); hideMoveChip(); }
+      } else if (REPEAT === "loop") {
+        setTimeout(() => { if (audioKey === null) playVerse(ch, vv); }, 600);
+      } else if (REPEAT === "x3") {
+        repeatCount += 1;
+        if (repeatCount < 3) setTimeout(() => { if (audioKey === null) playVerse(ch, vv); }, 600);
+        else { repeatCount = 0; toast("Done. Played three times."); }
+      } else if (REPEAT === "next") {
+        const nx = nextVerseOf(ch, vv);
+        if (nx) setTimeout(() => { if (audioKey === null) { playVerse(ch, nx); gotoVerse(nx, true); } }, 500);
+        else toast("End of the chapter.");
+      }
+    });
+    audioEl.addEventListener("error", () => { audioKey = null; paintPlay(); toast("Recitation could not load. Check your connection."); });
+  }
+  audioEl.src = AUDIO_BASE + pad3(ch.surah) + pad3(v) + ".mp3";
+  if (LISTEN && "mediaSession" in navigator) {
+    try {
+      navigator.mediaSession.metadata = new MediaMetadata({
+        title: ch.name + " " + ch.surah + ":" + v,
+        artist: "Bayan",
+        album: "Quran recitation"
+      });
+      navigator.mediaSession.setActionHandler("nexttrack", () => { const nx = nextVerseOf(ch, v); if (nx) playVerse(ch, nx); });
+      navigator.mediaSession.setActionHandler("previoustrack", () => { const a = verseList(ch); const i = a.indexOf(v); if (i > 0) playVerse(ch, a[i - 1]); });
+      navigator.mediaSession.setActionHandler("pause", () => stopAudio());
+      navigator.mediaSession.playbackState = "playing";
+    } catch (e) {}
+  }
+  const pr = audioEl.play();
+  if (pr && pr.then) pr.then(() => { audioKey = key; paintPlay(); })
+    .catch(() => { audioKey = null; paintPlay(); toast("Tap Play again to allow sound."); });
+  else { audioKey = key; paintPlay(); }
+}
+
+/* ---------- recitation modes ---------- */
+let LISTEN = false;
+const REPEAT_MODES = ["loop", "x3", "next", "off"];
+let REPEAT = (typeof getLS === "function" && getLS("tafsir.repeat", "loop")) || "loop";
+if (REPEAT_MODES.indexOf(REPEAT) < 0) REPEAT = "loop";
+let repeatCount = 0;
+const REPEAT_LABEL = { loop: "Repeat", x3: "Repeat 3x", next: "Continue", off: "Once" };
+const REPEAT_TOAST = {
+  loop: "This verse repeats until you stop it",
+  x3: "This verse plays three times, then stops",
+  next: "Recitation continues to the next verse",
+  off: "This verse plays once"
+};
+function paintListen() {
+  const lb = document.getElementById("btnListen");
+  if (lb) { lb.textContent = LISTEN ? "Listening" : "Listen"; lb.classList.toggle("on", LISTEN); }
+  const rb = document.getElementById("btnRepeat");
+  if (rb) { rb.textContent = REPEAT_LABEL[REPEAT]; rb.classList.toggle("on", REPEAT !== "off"); }
+  if (!LISTEN) hideMoveChip();
+}
+function hideMoveChip() { const c = document.getElementById("movechip"); if (c) c.remove(); }
+function showMoveChip(v) {
+  if (document.getElementById("movechip")) return;
+  const c = el("div", null, "");
+  c.id = "movechip";
+  c.innerHTML = '<span style="flex:1">Recitation is on verse ' + v + '</span>';
+  const go = el("button", null, "Move here");
+  go.onclick = () => { hideMoveChip(); if (CUR && CUR_VERSE) playVerse(CUR, CUR_VERSE); };
+  const x = el("button", "x", "\u00d7");
+  x.onclick = hideMoveChip;
+  c.appendChild(go); c.appendChild(x);
+  document.body.appendChild(c);
+}
+function wireAudioControls() {
+  const jump = document.getElementById("jump");
+  if (!jump || !jump.parentElement) return;
+  const bar = jump.parentElement;
+  if (!document.getElementById("btnRepeat")) {
+    const rb = el("button", "rep", "Repeat"); rb.id = "btnRepeat"; rb.type = "button";
+    rb.onclick = () => {
+      REPEAT = REPEAT_MODES[(REPEAT_MODES.indexOf(REPEAT) + 1) % REPEAT_MODES.length];
+      repeatCount = 0;
+      try { setLS("tafsir.repeat", REPEAT); } catch (e) {}
+      paintListen(); toast(REPEAT_TOAST[REPEAT]);
+    };
+    bar.appendChild(rb);
+  }
+  if (!document.getElementById("btnListen")) {
+    const lb = el("button", "listen", "Listen"); lb.id = "btnListen"; lb.type = "button";
+    lb.onclick = () => {
+      if (!CUR) return;
+      LISTEN = !LISTEN;
+      if (LISTEN) { toast("Listening from verse " + (CUR_VERSE || 1)); playVerse(CUR, CUR_VERSE || 1); }
+      else stopAudio();
+      paintListen();
+    };
+    bar.appendChild(lb);
+  }
+  paintListen();
+}
+/* ---------- verse card image ---------- */
+function wrapLines(ctx, text, maxW) {
+  const words = String(text).split(/\s+/).filter(Boolean);
+  const lines = []; let line = "";
+  words.forEach(w => {
+    const t = line ? line + " " + w : w;
+    if (ctx.measureText(t).width > maxW && line) { lines.push(line); line = w; }
+    else line = t;
+  });
+  if (line) lines.push(line);
+  return lines;
+}
+async function shareCard(ch, v) {
+  try {
+    if (document.fonts && document.fonts.ready) { try { await document.fonts.ready; } catch (e) {} }
+    const W = 1080, H = 1350;
+    const cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+    const ctx = cv.getContext("2d");
+    const dark = document.body.classList.contains("dark");
+    ctx.fillStyle = dark ? "#12171C" : "#F7F4EF"; ctx.fillRect(0, 0, W, H);
+    ctx.strokeStyle = dark ? "#2B353E" : "#E4DED4"; ctx.lineWidth = 3; ctx.strokeRect(44, 44, W - 88, H - 88);
+    const ink = dark ? "#E8EDF2" : "#1A2B3C";
+    const rust = dark ? "#C98070" : "#A55C4D";
+    ctx.textAlign = "left"; ctx.fillStyle = rust; ctx.font = "600 34px Inter, Arial, sans-serif";
+    ctx.fillText("BAYAN", 88, 136);
+    ctx.fillStyle = dark ? "#9AA3AC" : "#6B6F76"; ctx.font = "500 22px Inter, Arial, sans-serif";
+    ctx.fillText("TAFSIR IBN KATHIR", 88, 170);
+    ctx.fillStyle = ink; ctx.font = "700 42px 'Playfair Display', Georgia, serif";
+    ctx.fillText(ch.name, 88, 196);
+    ctx.fillStyle = rust; ctx.font = "500 30px Inter, Arial, sans-serif";
+    ctx.fillText("Chapter " + ch.surah + " · Verse " + v, 88, 242);
+
+    const ar = (ch.arabic || {})[String(v)] || "";
+    let y = 330;
+    if (ar) {
+      ctx.direction = "rtl"; ctx.textAlign = "right";
+      let size = 62;
+      let lines = [];
+      for (; size >= 34; size -= 4) {
+        ctx.font = size + "px 'Amiri Quran', 'Amiri', serif";
+        lines = wrapLines(ctx, ar, W - 200);
+        if (lines.length <= 9) break;
+      }
+      ctx.fillStyle = ink;
+      lines.forEach(l => { ctx.fillText(l, W - 92, y); y += size * 1.75; });
+      y += 34; ctx.textAlign = "left"; ctx.direction = "ltr";
+    }
+    const sec = (ch.sections || []).find(x => x.verse === v) || {};
+    const body = String(sec.text || "").replace(/\s+/g, " ").trim().slice(0, 620);
+    ctx.fillStyle = ink; ctx.globalAlpha = .92; ctx.font = "400 30px Georgia, serif";
+    let lines2 = wrapLines(ctx, body + (body.length >= 620 ? " …" : ""), W - 190);
+    lines2 = lines2.slice(0, 11);
+    lines2.forEach(l => { ctx.fillText(l, 92, y); y += 47; });
+    ctx.globalAlpha = 1;
+    ctx.fillStyle = rust; ctx.font = "600 26px Inter, Arial, sans-serif";
+    ctx.fillText("Bayan \u00b7 read the full tafsir free on " + PLATFORMS, 88, H - 150);
+    ctx.fillStyle = dark ? "#9AA3AC" : "#6B6F76"; ctx.font = "400 21px Inter, Arial, sans-serif";
+    const urlLines = wrapLines(ctx, APP_URL, W - 180);
+    urlLines.slice(0, 2).forEach((l, i) => ctx.fillText(l, 88, H - 110 + i * 29));
+
+    const blob = await new Promise(r => cv.toBlob(r, "image/png"));
+    window.__cardBlob = blob ? blob.size : 0; window.__cardCanvas = cv;
+    if (!blob) throw new Error("no blob");
+    const name = "ayah-" + ch.surah + "-" + v + ".png";
+    const file = new File([blob], name, { type: "image/png" });
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      try { await navigator.share({ files: [file], text: ch.name + " " + ch.surah + ":" + v + "\n" + APP_URL }); return; }
+      catch (e) { if (e && e.name === "AbortError") return; }
+    }
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a"); a.href = url; a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 5000);
+    toast("Verse card saved to your downloads");
+  } catch (e) { toast("The verse card could not be built on this device"); }
+}
+
+/* ---------- reading plan ---------- */
+function dayKey(d) {
+  const x = d || new Date();
+  return x.getFullYear() + "-" + String(x.getMonth() + 1).padStart(2, "0") + "-" + String(x.getDate()).padStart(2, "0");
+}
+function planState() { return getLS(LS.plan, { goal: 5, days: {} }); }
+function tickRead(s, v) {
+  if (!s || !v) return;
+  const p = planState(); const t = dayKey();
+  p.days = p.days || {};
+  const arr = p.days[t] || (p.days[t] = []);
+  const k = s + ":" + v;
+  if (arr.indexOf(k) < 0) { arr.push(k); setLS(LS.plan, p); }
+  paintPlan();
+}
+function streakOf(p) {
+  let n = 0;
+  for (let i = 0; i < 3650; i++) {
+    const k = dayKey(new Date(Date.now() - i * 86400000));
+    const has = (p.days && p.days[k] && p.days[k].length);
+    if (has) n++;
+    else if (i > 0) break;
+    else if (!has && i === 0) continue;
+  }
+  return n;
+}
+function paintPlan() {
+  const chip = document.getElementById("planchip"); if (!chip) return;
+  const p = planState(); const done = ((p.days || {})[dayKey()] || []).length;
+  const st = streakOf(p);
+  chip.innerHTML = "Today <b>" + done + "/" + p.goal + "</b>" + (st > 1 ? " · " + st + "d" : "");
+}
+function showPlan() {
+  const p = planState();
+  openPanel("Reading plan", b => {
+    const done = ((p.days || {})[dayKey()] || []).length;
+    b.appendChild(el("p", null, "You have read <b>" + done + "</b> verse" + (done === 1 ? "" : "s") +
+      " today. Streak: <b>" + streakOf(p) + "</b> day" + (streakOf(p) === 1 ? "" : "s") + "."));
+    b.appendChild(el("div", "rellab", "Daily target"));
+    const row = el("div", "plangoal");
+    [3, 5, 10, 20, 50].forEach(n => {
+      const btn = el("button", n === p.goal ? "on" : "", n + " verses");
+      btn.onclick = () => { const q = planState(); q.goal = n; setLS(LS.plan, q); paintPlan(); showPlan(); };
+      row.appendChild(btn);
+    });
+    b.appendChild(row);
+    const week = el("div");
+    week.appendChild(el("div", "rellab", "Last seven days"));
+    for (let i = 6; i >= 0; i--) {
+      const d = new Date(Date.now() - i * 86400000);
+      const c = ((p.days || {})[dayKey(d)] || []).length;
+      const r = el("div", "relrow");
+      r.innerHTML = '<span class="refchip">' + dayKey(d).slice(5) + '</span><span style="font-size:13px;color:var(--muted)">' +
+        (c ? c + " verse" + (c === 1 ? "" : "s") : "not opened") + "</span>";
+      week.appendChild(r);
+    }
+    b.appendChild(week);
+  });
+}
+
+
+/* ---------- verse of the day, plan ring, resume ---------- */
+const VOD = [
+  [2,286],[94,5],[65,3],[13,28],[2,152],[39,53],[3,139],[2,216],[8,46],[40,60],
+  [14,7],[2,186],[6,17],[9,51],[3,173],[36,82],[55,60],[2,261],[49,13],[2,255],
+  [57,4],[50,16],[29,69],[16,97],[93,3],[20,114],[24,35],[42,19],[64,11],[2,45]
+];
+function dayIndex(){ const d=new Date(); const y=new Date(d.getFullYear(),0,0);
+  return Math.floor((d - y)/86400000) + d.getFullYear(); }
+function vodPick(){ const i = dayIndex() % VOD.length; return VOD[i]; }
+function planP(){ return getLS(LS.plan, {goal:5, days:{}, reminder:""}); }
+function todayKey(){ const d=new Date();
+  return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
+function streakOf(p){
+  let n=0;
+  for(let i=0;i<400;i++){
+    const d=new Date(Date.now()-i*86400000);
+    const k=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+    if((p.days[k]||[]).length) n++;
+    else if(i>0) break;
+  }
+  return n;
+}
+function paintRing(){
+  const p=planP(), done=(p.days[todayKey()]||[]).length, goal=Math.max(1,p.goal);
+  const ring=$("#ring"); if(!ring) return;
+  const c=2*Math.PI*19;
+  ring.querySelector(".val").style.strokeDasharray=c;
+  ring.querySelector(".val").style.strokeDashoffset=c*(1-Math.min(1,done/goal));
+  const pc=$("#planchip");
+  if(pc) pc.innerHTML = "Today <b>"+done+"/"+goal+"</b>";
+}
+async function renderHero(){
+  const h=$("#hero"); if(!h) return;
+  h.innerHTML="";
+  const p=planP();
+  const [s,v]=vodPick();
+
+  // verse of the day
+  const card=el("div","hero");
+  const kick=el("div","kick","Verse of the day");
+  card.appendChild(kick);
+  const arBox=el("div","ar","");
+  const txBox=el("div","tx","Loading today's verse");
+  card.appendChild(arBox); card.appendChild(txBox);
+  const go=el("div","go");
+  const openBtn=el("button",null,"Read the tafsir");
+  openBtn.onclick=()=>loadChapter(s,v);
+  go.appendChild(openBtn);
+  card.appendChild(go);
+  h.appendChild(card);
+
+  try{
+    const ch=await getChapter(s);
+    arBox.textContent=(ch.arabic||{})[String(v)]||"";
+    const sec=(ch.sections||[]).find(x=>x.verse===v)||{};
+    txBox.textContent=chapterName(s)+" "+s+":"+v+" · "+(sec.text||"").replace(/\s+/g," ").slice(0,180)+"…";
+  }catch(e){ txBox.textContent=chapterName(s)+" "+s+":"+v; }
+
+  // plan + resume
+  const plan=el("div","hero");
+  const row=el("div","go");
+  row.innerHTML='<svg id="ring" viewBox="0 0 46 46"><circle class="trk" cx="23" cy="23" r="19"/>'+
+    '<circle class="val" cx="23" cy="23" r="19"/></svg>';
+  const txt=el("div","plan","");
+  const last=getLS(LS.last,null);
+  const done=(p.days[todayKey()]||[]).length, st=streakOf(p);
+  txt.innerHTML="<b>"+done+" of "+p.goal+"</b> verses today"+(st>1?" · "+st+" day streak":"")+
+    (last?"<br>Continue "+chapterName(last.n)+" "+last.n+":"+last.verse:"");
+  row.appendChild(txt);
+  plan.appendChild(row);
+  const btns=el("div","go");
+  if(last){ const c=el("button",null,"Continue"); c.onclick=()=>loadChapter(last.n,last.verse); btns.appendChild(c); }
+  const pl=el("button",null,"Plan"); pl.onclick=showPlan; btns.appendChild(pl);
+  plan.appendChild(btns);
+  h.appendChild(plan);
+  paintRing();
+}
+function showPlan(){
+  openPanel("Reading plan", b=>{
+    const p=planP();
+    const done=(p.days[todayKey()]||[]).length;
+    b.appendChild(el("p",null,"You have read "+done+" verses today. Set a daily goal you can keep on a busy day."));
+    const row=el("div","go");
+    [5,10,20,50].forEach(g=>{
+      const bt=el("button", p.goal===g?"on":"", g+" verses");
+      bt.onclick=()=>{ p.goal=g; setLS(LS.plan,p); paintRing(); closePanel(); toast("Goal set to "+g+" verses a day"); };
+      row.appendChild(bt);
+    });
+    b.appendChild(row);
+    const st=streakOf(p);
+    b.appendChild(el("p",null,st?("Current streak: "+st+" day"+(st>1?"s":"")+"."):"Read a verse today to start a streak."));
+    const bt2=el("button",null,"This week");
+    bt2.onclick=showWeek; b.appendChild(bt2);
+  });
+}
+function showWeek(){
+  openPanel("This week", b=>{
+    const p=planP();
+    const bars=el("div","wk");
+    const names=["S","M","T","W","T","F","S"];
+    let total=0;
+    for(let i=6;i>=0;i--){
+      const d=new Date(Date.now()-i*86400000);
+      const k=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+      const c=(p.days[k]||[]).length; total+=c;
+      const col=el("div","b"+(c?" on":""));
+      col.style.height=Math.max(3,Math.min(90,c*4+3))+"px";
+      col.innerHTML="<span>"+(c||"")+"</span><em>"+names[d.getDay()]+"</em>";
+      bars.appendChild(col);
+    }
+    b.appendChild(bars);
+    b.appendChild(el("p",null,total?("You read "+total+" verses in the last seven days. Streak: "+streakOf(p)+" day(s).")
+                                :"Nothing logged yet this week. Open any verse to start."));
+    const notes=savedNotes();
+    b.appendChild(el("p",null, notes.length?("You have written "+notes.length+" reflection(s) so far."):"No reflections yet. Tap Note on any verse."));
+    const btn=el("button",null,"My reflections");
+    btn.onclick=showReflections; b.appendChild(btn);
+  });
+}
+function savedNotes(){
+  const n=getLS(LS.notes,{}); const out=[];
+  Object.keys(n).forEach(s=>Object.keys(n[s]||{}).forEach(v=>{
+    const t=(n[s][v]||"").trim(); if(t) out.push({s:+s,v:+v,t});
+  }));
+  out.sort((a,b)=>a.s-b.s||a.v-b.v);
+  return out;
+}
+function showReflections(){
+  openPanel("My reflections", b=>{
+    const list=savedNotes();
+    if(!list.length){ b.appendChild(el("div","empty","Nothing written yet. Tap Note on any verse and your words are kept here.")); return; }
+    const exp=el("button",null,"Copy all");
+    exp.onclick=async()=>{
+      const txt=list.map(x=>chapterName(x.s)+" "+x.s+":"+x.v+"\n"+x.t).join("\n\n");
+      const ok=await copyText(txt); toast(ok?"All reflections copied":"Copy blocked here");
+    };
+    b.appendChild(exp);
+    list.forEach(x=>{
+      const d=el("div","refl");
+      const del=el("button","del","delete");
+      del.onclick=()=>{
+        const n=getLS(LS.notes,{}); if(n[x.s]) { delete n[x.s][x.v];
+          if(!Object.keys(n[x.s]).length) delete n[x.s]; setLS(LS.notes,n); }
+        showReflections();
+      };
+      d.innerHTML='<b>'+esc(chapterName(x.s)+" "+x.s+":"+x.v)+'</b>';
+      d.appendChild(del);
+      d.appendChild(el("p",null,esc(x.t)));
+      b.appendChild(d);
+    });
+  });
+}
+/* ---------- support, contact, credits ---------- */
+const BAYAN_BUILDER = "FiHR Studio";
+const BAYAN_DEDICATION = "Dedicated to my father, Shehu Ahmadu";
+const BAYAN_CONTACT = {
+  whatsapp: "2348135094949",
+  email: "shehuabubakarniasse1086@gmail.com"
+};
+const BAYAN_SUPPORT = {
+  bankName: "OPay",
+  accountName: "Abubakar Shehu",
+  accountNumber: "8135094949",
+  payLink: ""
+};
+
+function copyRow(label, value) {
+  const r = el("div", "mrow");
+  r.innerHTML = "<b>" + esc(label) + "</b><span class=grow>" + esc(value) + "</span>";
+  const c = el("button", null, "Copy");
+  c.onclick = () => copyText(value).then(ok => toast(ok ? label + " copied" : "Copy blocked here"));
+  r.appendChild(c);
+  return r;
+}
+
+function showSupport() {
+  openPanel("Support Bayan", (b) => {
+    b.appendChild(el("p", null, "Bayan is free, has no ads and no tracking. Getting it onto Google Play and the App Store costs money each year, and support from readers is what pays for that."));
+    const hasBank = BAYAN_SUPPORT.accountNumber || BAYAN_SUPPORT.payLink;
+    if (BAYAN_SUPPORT.payLink) {
+      const r = el("div", "mrow");
+      r.innerHTML = "<b>Give online</b><span class=grow>Card or transfer</span>";
+      const go = el("button", null, "Open");
+      go.onclick = () => window.open(BAYAN_SUPPORT.payLink, "_blank");
+      r.appendChild(go); b.appendChild(r);
+    }
+    if (BAYAN_SUPPORT.accountNumber) {
+      b.appendChild(el("div", "rellab", "Bank transfer"));
+      if (BAYAN_SUPPORT.bankName) b.appendChild(copyRow("Bank", BAYAN_SUPPORT.bankName));
+      if (BAYAN_SUPPORT.accountName) b.appendChild(copyRow("Account name", BAYAN_SUPPORT.accountName));
+      b.appendChild(copyRow("Account number", BAYAN_SUPPORT.accountNumber));
+    }
+    if (!hasBank) {
+      b.appendChild(el("div", "rellab", "Where to give"));
+      b.appendChild(el("p", null, "Transfer details are being set up. Ask now and they will be sent to you."));
+      const r = el("div", "mrow");
+      r.innerHTML = "<b>WhatsApp</b><span class=grow>Ask for the account</span>";
+      const go = el("button", null, "Open");
+      go.onclick = () => window.open("https://wa.me/" + BAYAN_CONTACT.whatsapp + "?text=" + encodeURIComponent("Assalamu alaikum. I would like to support Bayan."), "_blank");
+      r.appendChild(go); b.appendChild(r);
+    }
+    b.appendChild(el("p", null, "Whatever comes in goes to the store fees first. Nothing else."));
+  });
+}
+
+
+function showUpdates() {
+  openPanel("Get updates", (b) => {
+    const done = getLS("bayan_subbed", null);
+    if (done) {
+      b.appendChild(el("p", null, "You are on the list, " + done + ". I send one short note a month: new chapters, new features, and what changed after your feedback. Reply to any note to leave the list."));
+      const edit = el("button", null, "Use a different email");
+      edit.onclick = () => { setLS("bayan_subbed", ""); showUpdates(); };
+      b.appendChild(edit);
+      return;
+    }
+    b.appendChild(el("p", null, "One short email a month: new features, corrections, and what is coming. No adverts, nothing sold, and one tap to leave."));
+    b.appendChild(el("div", "rellab", "Your name"));
+    const name = document.createElement("input");
+    name.type = "text"; name.placeholder = "How should I address you?";
+    name.style.cssText = INPUTCss;
+    b.appendChild(name);
+    b.appendChild(el("div", "rellab", "Email"));
+    const email = document.createElement("input");
+    email.type = "email"; email.placeholder = "you@example.com"; email.inputMode = "email";
+    email.style.cssText = INPUTCss;
+    b.appendChild(email);
+    b.appendChild(el("div", "rellab", "City (optional)"));
+    const city = document.createElement("input");
+    city.type = "text"; city.placeholder = "Ilorin";
+    city.style.cssText = INPUTCss;
+    b.appendChild(city);
+    const note = el("p", null, "I will only use this to send you Bayan updates. Your address is never shown to anyone and never sold.");
+    note.style.fontSize = "12.5px"; note.style.opacity = "0.72";
+    b.appendChild(note);
+    const go = el("button", null, "Join the list");
+    go.style.marginTop = "6px";
+    b.appendChild(go);
+    const status = el("p", null, "");
+    status.style.fontSize = "13px";
+    b.appendChild(status);
+    go.onclick = () => {
+      const e = (email.value || "").trim(), nm = (name.value || "").trim(), ct = (city.value || "").trim();
+      if (!/^[^@\s]+@[^@\s]+\.[a-zA-Z]{2,}$/.test(e)) { status.textContent = "That email does not look complete."; email.focus(); return; }
+      go.disabled = true; go.textContent = "Joining";
+      fetch("https://bayan-metrics.fihr-ai.workers.dev/join", {
+        method: "POST", headers: { "content-type": "application/json" },
+        body: JSON.stringify({ name: nm, email: e, city: ct, d: bayanDeviceId(), s: new URLSearchParams(location.search).get("s") || "direct", p: (location.hostname === "bayan.local") ? "android" : "web" })
+      }).then((r) => r.json()).then((j) => {
+        if (j && j.ok) { setLS("bayan_subbed", nm || e); toast("You are on the list"); showUpdates(); }
+        else { go.disabled = false; go.textContent = "Join the list"; status.textContent = "That did not go through. Check the email and try again."; }
+      }).catch(() => {
+        go.disabled = false; go.textContent = "Join the list";
+        status.textContent = "No connection. Try again when you are online.";
+      });
+    };
+  });
+}
+var INPUTCss = "width:100%;box-sizing:border-box;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--body);font-family:inherit;font-size:15px;margin-bottom:10px";
+
+function showContact() {
+  openPanel("Contact and requests", (b) => {
+    b.appendChild(el("p", null, "Bayan has no reviews on the stores yet, so this is the fastest way to reach me. A missing feature, a wrong translation, a broken verse, anything: say it here and it goes straight to me."));
+    b.appendChild(el("div", "rellab", "What would you like?"));
+    const ta = document.createElement("textarea");
+    ta.placeholder = "Tell me what you want Bayan to do, or what looked wrong.";
+    ta.rows = 4;
+    ta.style.cssText = "width:100%;box-sizing:border-box;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--body);font-family:inherit;font-size:15px;resize:vertical;margin-bottom:10px";
+    b.appendChild(ta);
+    const wa = el("button", null, "Send on WhatsApp");
+    wa.onclick = () => {
+      const msg = (ta.value || "").trim() || "Assalamu alaikum. I have a request for Bayan.";
+      window.open("https://wa.me/" + BAYAN_CONTACT.whatsapp + "?text=" + encodeURIComponent(msg + "\n\n(Bayan app)"), "_blank");
+    };
+    const em = el("button", null, "Send by email");
+    em.style.marginLeft = "8px";
+    em.onclick = () => {
+      const msg = (ta.value || "").trim() || "Assalamu alaikum. I have a request for Bayan.";
+      window.location.href = "mailto:" + BAYAN_CONTACT.email + "?subject=" + encodeURIComponent("Bayan: request") + "&body=" + encodeURIComponent(msg + "\n\n(Bayan app)");
+    };
+    const row = el("div", "row"); row.style.display = "flex"; row.style.gap = "8px";
+    row.appendChild(wa); row.appendChild(em);
+    b.appendChild(row);
+    b.appendChild(el("div", "rellab", "Direct"));
+    b.appendChild(copyRow("WhatsApp", "+" + BAYAN_CONTACT.whatsapp));
+    b.appendChild(copyRow("Email", BAYAN_CONTACT.email));
+  });
+}
+
+function exitSeenKey() { return "bayan.exit." + new Date().toISOString().slice(0, 10); }
+
+function showExitCard() {
+  openPanel("Before you go", (b) => {
+    b.appendChild(el("p", null, "Bayan is free, has no ads and no tracking. If it helped you today, supporting it keeps the Arabic, the tafsir and the recitation online for the next reader."));
+    const s1 = el("div", "mrow");
+    s1.innerHTML = "<b>Support Bayan</b><span class=grow>OPay " + esc(BAYAN_SUPPORT.accountNumber) + "</span>";
+    const go = el("button", null, "Open");
+    go.onclick = () => showSupport();
+    s1.appendChild(go); b.appendChild(s1);
+    const s2 = el("div", "mrow");
+    s2.innerHTML = "<b>Tell me what to add</b><span class=grow>Missing feature, wrong tafsir, anything</span>";
+    const c2 = el("button", null, "Open");
+    c2.onclick = () => showContact();
+    s2.appendChild(c2); b.appendChild(s2);
+    const row = el("div", "row");
+    row.style.cssText = "display:flex;gap:8px;margin-top:12px";
+    const keep = el("button", null, "Keep reading");
+    keep.onclick = () => { closePanel(); };
+    row.appendChild(keep); b.appendChild(row);
+    const leave = el("p", null, "Closing the app? It will open where you stopped.");
+    leave.style.cssText = "font-size:12px;color:var(--muted);margin-top:14px";
+    b.appendChild(leave);
+  });
+  try { localStorage.setItem(exitSeenKey(), "1"); } catch (e) {}
+}
+
+let EXIT_ARMED = false, EXIT_ALLOW = false, READ_TICKS = 0;
+function armExitGuard() {
+  if (EXIT_ARMED || EXIT_ALLOW) return;
+  EXIT_ARMED = true;
+  try { history.pushState({ bayanGuard: 1 }, ""); } catch (e) {}
+}
+window.addEventListener("popstate", () => {
+  if (EXIT_ALLOW) { EXIT_ALLOW = false; return; }
+  let seen = false;
+  try { seen = !!localStorage.getItem(exitSeenKey()); } catch (e) {}
+  if (!EXIT_ARMED || READ_TICKS < 3 || seen) { EXIT_ALLOW = true; try { history.back(); } catch (e) {} return; }
+  try { history.pushState({ bayanGuard: 1 }, ""); } catch (e) {}
+  showExitCard();
+});
+
+function showCredits() {
+  openPanel("About Bayan", (b) => {
+    b.appendChild(el("p", null, "Bayan reads the Quran with Ibn Kathir's tafsir beside it. Abridged English, 114 chapters, 6,236 verses, Arabic and recitation. Works offline once a chapter has been opened."));
+    b.appendChild(el("div", "rellab", "Built by"));
+    b.appendChild(el("p", null, BAYAN_BUILDER));
+    b.appendChild(el("div", "rellab", "Dedication"));
+    b.appendChild(el("p", null, BAYAN_DEDICATION + "."));
+    b.appendChild(el("div", "rellab", "Sources"));
+    b.appendChild(el("p", null, "Quranic text: Tanzil Uthmani. Tafsir: Ibn Kathir, abridged English. Recitation: everyayah.com."));
+    b.appendChild(el("div", "rellab", "Icon"));
+    b.appendChild(el("p", null, "Drawn for Bayan. The arch follows a 13th century mihrab tile in the public domain, from Wikimedia Commons."));
+    b.appendChild(el("div", "rellab", "Version"));
+    b.appendChild(el("p", null, "Bayan r70"));
+  });
+}
+
+/* ---------- chapter end card ---------- */
+function endCard(ch){
+  const wrap=el("div","endcard");
+  const count=Object.keys(ch.arabic||{}).length || (verseIndex(ch).length);
+  wrap.innerHTML="<h3>End of "+esc(ch.name)+"</h3><p>"+count+" verses · "+esc(ch.name)+" complete</p>";
+  const credit=el("p",null,BAYAN_DEDICATION+".");
+  credit.style.cssText="margin:0 0 12px;font-size:12px;color:var(--muted);font-style:italic";
+  wrap.appendChild(credit);
+  const row=el("div","row");
+  const share=el("button",null,"Share the chapter");
+  share.onclick=()=>{
+    const t=chapterName(ch.surah)+" "+ch.surah+" · "+count+" verses read in Bayan";
+    copyText(t).then(ok=>toast(ok?"Copied. Paste it anywhere.":"Copy blocked here"));
+  };
+  row.appendChild(share);
+  const next=el("button",null,"Next chapter");
+  next.onclick=()=>{ const n=ch.surah+1; if(n<=114) loadChapter(n); else toast("That is the last chapter of the Quran"); };
+  row.appendChild(next);
+  const sup = el("button", null, "Support Bayan");
+  sup.className = "ghost";
+  sup.onclick = () => showSupport();
+  row.appendChild(sup);
+  wrap.appendChild(row);
+  return wrap;
+}
+/* ---------- bookmark tags ---------- */
+const TAGS=["Patience","Provision","Anxiety","Gratitude","Guidance"];
+function tagOf(s,v){ const t=getLS(LS.tag,{}); return t[s+":"+v]||""; }
+function setTag(s,v,tag){
+  const t=getLS(LS.tag,{});
+  if(tag) t[s+":"+v]=tag; else delete t[s+":"+v];
+  setLS(LS.tag,t);
+}
+
+/* ---------- panels ---------- */
+function showMarks() {
+  const m = allMarks();
+  const keys = Object.keys(m).sort((a, b) => a - b);
+  openPanel("Saved verses", b => {
+    if (!keys.length) { b.appendChild(el("div", "empty", "Nothing saved yet. Open a verse and tap Save.")); return; }
+    const ul = el("ul");
+    keys.forEach(s => {
+      const name = chapterName(+s);
+      m[s].sort((a, b2) => a - b2).forEach(v => {
+        const li = el("li");
+        const btn = el("button", null, name + " " + s + ":" + v + '<span class="sub">Tap to open</span>');
+        btn.onclick = () => { closePanel(); loadChapter(+s, v); };
+        li.appendChild(btn); ul.appendChild(li);
+      });
+    });
+    b.appendChild(ul);
+  });
+}
+function showNotes() {
+  const notes = getLS(LS.notes, {});
+  const keys = Object.keys(notes);
+  openPanel("My notes", b => {
+    if (!keys.length) { b.appendChild(el("div", "empty", "No notes yet. Tap Note on any verse.")); return; }
+    const ul = el("ul");
+    keys.forEach(s => {
+      Object.keys(notes[s]).sort((a, b2) => a - b2).forEach(v => {
+        const li = el("li");
+        const btn = el("button", null, chapterName(+s) + " " + s + ":" + v + '<span class="sub">' + esc(notes[s][v].slice(0, 120)) + '</span>');
+        btn.onclick = () => { closePanel(); loadChapter(+s, +v); };
+        li.appendChild(btn); ul.appendChild(li);
+      });
+    });
+    b.appendChild(ul);
+  });
+}
+function chapterName(n) { const s = (INDEX.surahs || []).find(x => x.n === n); return s ? s.name : "Chapter " + n; }
+
+async function showTopics() {
+  openPanel("Topics", b => b.appendChild(el("div", "empty", '<span class="spin"></span> Loading topics')));
+  let data;
+  try { data = await (await fetch("topics.json", { cache: "force-cache" })).json(); }
+  catch (e) { openPanel("Topics", b => b.appendChild(el("div", "empty", "Topics could not be loaded."))); return; }
+  const themes = data.themes || data.topics || [];
+  openPanel("Topics", b => {
+    if (!themes.length) { b.appendChild(el("div", "empty", "No topics found.")); return; }
+    b.appendChild(el("div", null, '<span style="font-size:12.5px;color:var(--muted)">' + themes.length + ' themes. Tap one to open it.</span>'));
+    themes.forEach((th, idx) => {
+      const det = document.createElement("details");
+      det.className = "theme";
+      if (idx === 0) det.open = true;
+      const sum = document.createElement("summary");
+      sum.textContent = (th.name || th.title) + " (" + ((th.subtopics || []).length) + ")";
+      det.appendChild(sum);
+      (th.subtopics || []).forEach(sub => {
+        const row = el("div", "subtopic");
+        row.appendChild(el("div", "subname", esc(sub.name)));
+        const links = el("div", "links");
+        (sub.verses || []).slice(0, 12).forEach(ref => {
+          const parts = String(ref).split(":");
+          const s = +parts[0], v = +parts[1];
+          const btn = el("button", null, s + ":" + v);
+          btn.onclick = () => { closePanel(); loadChapter(s, v); };
+          links.appendChild(btn);
+        });
+        row.appendChild(links); det.appendChild(row);
+      });
+      b.appendChild(det);
+    });
+  });
+}
+
+async function showQuiz() {
+  openPanel("Quiz", b => b.appendChild(el("div", "empty", '<span class="spin"></span> Loading')));
+  let items;
+  try { const data = await (await fetch("quiz.json", { cache: "force-cache" })).json();
+    items = data.items || data.questions || data;
+  } catch (e) { openPanel("Quiz", b => b.appendChild(el("div", "empty", "Quiz could not be loaded."))); return; }
+  if (!items || !items.length) { openPanel("Quiz", b => b.appendChild(el("div", "empty", "No questions found."))); return; }
+  const item = items[Math.floor(Math.random() * items.length)];
+  const names = (INDEX.surahs || []).map(s => s.name);
+  const wrong = [];
+  while (wrong.length < 3) {
+    const pick = names[Math.floor(Math.random() * names.length)];
+    if (pick !== item.name && !wrong.includes(pick)) wrong.push(pick);
+  }
+  const options = [item.name, ...wrong].sort(() => Math.random() - 0.5);
+  openPanel("Which chapter is this?", b => {
+    const snippet = (item.text || "").replace(/\s+/g, " ").slice(0, 420);
+    b.appendChild(el("div", "qtext", "\u201c" + esc(snippet) + "\u2026\u201d"));
+    b.appendChild(el("div", null, '<span class="sub" style="color:var(--muted);font-size:12px">Tafsir on verse ' + item.verse + ' of which surah?</span>'));
+    options.forEach(name => {
+      const btn = el("button", "opt", esc(name));
+      btn.onclick = () => {
+        const right = name === item.name;
+        btn.classList.add(right ? "right" : "wrong");
+        b.querySelectorAll(".opt").forEach(x => {
+          if (!x.classList.contains("right") && !x.classList.contains("wrong")) {
+            x.disabled = true;
+            if (x.textContent === item.name) x.classList.add("right");
+          }
+        });
+        if (right) toast("Correct, " + item.name);
+        else toast("It is " + item.name);
+        const open = el("button", null, "Read " + item.name + " " + item.n + ":" + item.verse);
+        open.onclick = () => { closePanel(); loadChapter(item.n, item.verse); };
+        if (!b.querySelector(".opench")) { open.classList.add("opench"); b.appendChild(open); }
+      };
+      b.appendChild(btn);
+    });
+    const again = el("button", null, "Another question");
+    again.onclick = () => showQuiz();
+    b.appendChild(again);
+  });
+}
+
+/* ---------- search ---------- */
+let searchTimer = null;
+$("#q").addEventListener("input", e => {
+  const val = e.target.value.trim();
+  renderList(val);
+  clearTimeout(searchTimer);
+  if (val.length < 3) return;
+  searchTimer = setTimeout(() => searchText(val), 320);
+});
+let SEARCH = null, SEARCHING = null;
+async function ensureSearch() {
+  if (SEARCH) return SEARCH;
+  if (!SEARCHING) {
+    SEARCHING = fetch("search.json?b=" + BUILD, { cache: "no-cache" })
+      .then(r => { if (!r.ok) throw new Error("search index " + r.status); return r.json(); })
+      .then(d => { SEARCH = d.items || []; return SEARCH; })
+      .catch(e => { SEARCHING = null; throw e; });
+  }
+  return SEARCHING;
+}
+function searchBox() {
+  let w = document.getElementById("srchres");
+  const chap = document.getElementById("view-chapters");
+  const inChapters = chap && !chap.hidden;
+  if (!w) {
+    w = el("div"); w.id = "srchres";
+    if (inChapters) { const nav = $("#nav"); nav.parentNode.insertBefore(w, nav); }
+    else $("#reader").prepend(w);
+  } else if (inChapters && !chap.contains(w)) {
+    const nav = $("#nav"); nav.parentNode.insertBefore(w, nav);
+  } else if (!inChapters && !$("#reader").contains(w)) {
+    $("#reader").prepend(w);
+  }
+  return w;
+}
+async function searchText(q) {
+  const needle = q.toLowerCase().trim();
+  if (needle.length < 3) return;
+  const wrap = searchBox();
+  wrap.innerHTML = '<div class="hdr"><span class="spin"></span> Searching all of the Quran</div>';
+  let items;
+  try { items = await ensureSearch(); }
+  catch (e) { wrap.innerHTML = '<div class="empty">Whole-Quran search needs a connection once. It is saved after that.</div>'; return; }
+  const hits = [];
+  for (let i = 0; i < items.length && hits.length < 60; i++) {
+    const it = items[i];
+    const at = String(it[2]).toLowerCase().indexOf(needle);
+    if (at >= 0) hits.push([it[0], it[1], it[2], at]);
+  }
+  wrap.innerHTML = "";
+  if (!hits.length) { wrap.appendChild(el("div", "empty", "No verse in the Quran matches that phrase.")); return; }
+  wrap.appendChild(el("div", "hdr", hits.length + " match" + (hits.length === 1 ? "" : "es") + " · tap to open"));
+  hits.forEach(h => {
+    const s = h[0], v = h[1], t = String(h[2]), at = h[3];
+    const b = el("button", "srchhit");
+    const pre = t.slice(Math.max(0, at - 70), at);
+    const mid = t.slice(at, at + needle.length);
+    const post = t.slice(at + needle.length, at + needle.length + 130);
+    b.innerHTML = "<b>" + esc(chapterName(s)) + " · " + s + ":" + v + "</b>" +
+      (at > 70 ? "…" : "") + esc(pre) + "<mark>" + esc(mid) + "</mark>" + esc(post) + "…";
+    b.onclick = () => { const w = document.getElementById("srchres"); if (w) w.remove(); loadChapter(s, v); };
+    wrap.appendChild(b);
+  });
+}
+
+/* ---------- load ---------- */
+function chapterLooksReal(ch){
+  return !!(ch && ch.sections && ch.sections.length >= 1 && (ch.name || ch.sections[0]));
+}
+async function getChapterFresh(n){
+  const key = "s" + String(n).padStart(3, "0");
+  let why = null;
+  try {
+    const res = await fetch("chapters/" + key + ".json?b=" + BUILD + "&r=" + Date.now(), { cache: "no-store" });
+    if (!res.ok) why = "the server answered " + res.status;
+    else {
+      const ch = await res.json();
+      if (chapterLooksReal(ch)) { CHAPTERS[n] = ch; try { cachePut(key, ch); } catch (e) {} return ch; }
+      why = "the copy that arrived was incomplete";
+    }
+  } catch (e) { why = (e && e.message) ? e.message : "no connection"; }
+  try {
+    const cached = await getChapter(n);
+    if (chapterLooksReal(cached)) return cached;
+  } catch (e) {}
+  throw new Error(why || "could not reach the chapter");
+}
+async function loadChapter(n, verse) {
+  bayanLogRead(n);
+  $("#loading") && ($("#loading").style.display = "none");
+  const r = $("#reader");
+  r.innerHTML = '<div class="empty"><span class="spin"></span> Loading chapter</div>';
+  try {
+    const ch = await getChapterFresh(n);
+    CUR = ch; CUR_N = n;
+    renderChapter(ch);
+    renderList($("#q").value);
+    document.title = ch.name + " \u00b7 Bayan";
+    const target = verse || (getLS(LS.last, {}).n === n ? getLS(LS.last, {}).verse : null);
+    if (target) {
+      CUR_VERSE = target;
+      if (window.renderUpTo) window.renderUpTo(target);
+      const land = () => {
+        if (window.renderUpTo) window.renderUpTo(target);
+        const node = document.getElementById("v" + target);
+        if (!node) return false;
+        const y = node.getBoundingClientRect().top + window.scrollY - topOffset();
+        window.scrollTo(0, Math.max(0, y));
+        return true;
+      };
+      requestAnimationFrame(() => { land(); setTimeout(land, 120); setTimeout(land, 480); });
+      document.querySelectorAll(".card.hit").forEach(c => c.classList.remove("hit"));
+      const hitNode = document.getElementById("v" + target);
+      if (hitNode) hitNode.classList.add("hit");
+    } else {
+      CUR_VERSE = 1; updatePos(); setProgress(n, 1);
+      window.scrollTo(0, 0);
+    }
+  } catch (e) {
+    r.innerHTML = '<div class="empty">That chapter did not open.<br><span style="font-size:13px;opacity:.75">' + (e && e.message ? String(e.message).slice(0,120) : 'unknown reason') + '</span></div>';
+    const again = el("button", null, "Try again");
+    again.style.cssText = "min-height:44px;margin-top:12px";
+    again.onclick = () => loadChapter(n, verse);
+    (r.querySelector(".empty") || r).appendChild(again);
+  }
+}
+
+/* ---------- controls ---------- */
+$("#btnList").onclick = () => {
+  if (window.innerWidth <= 820) document.body.classList.toggle("listmode");
+  else document.body.classList.toggle("nosidebar");
+  if (INDEX) renderList($("#q").value);
+};
+$("#btnTopics").onclick = showTopics;
+$("#btnQuiz").onclick = () => showQuiz();
+document.getElementById("planchip").onclick = () => showPlan();
+
+/* ---------- tabbed shell ---------- */
+function switchTab(name) {
+  const map = { read: "view-read", chapters: "view-chapters" };
+  document.querySelectorAll(".tabbar button").forEach(b => {
+    const on = b.dataset.tab === name;
+    b.classList.toggle("on", on);
+    b.setAttribute("aria-selected", on ? "true" : "false");
+  });
+  const read = document.getElementById("view-read");
+  const chap = document.getElementById("view-chapters");
+  if (!read || !chap) return;
+  const isChap = name === "chapters";
+  read.hidden = isChap;
+  chap.hidden = !isChap;
+  if (isChap) {
+    const nav = $("#nav"), q = ($("#q").value) || "";
+    renderList(q);
+    if (nav && !nav.querySelector("button")) {
+      nav.innerHTML = '<div class="empty"><span class="spin"></span> Loading chapters</div>';
+      getIndex().then(() => {
+        renderList(($("#q").value) || "");
+        if (nav.querySelector("button")) return;
+        throw new Error("the chapter list came back empty");
+      }).catch(err => {
+        nav.innerHTML = '<div class="empty">The chapter list did not load.<br><span style="font-size:13px;opacity:.75">' +
+          (err && err.message ? String(err.message).slice(0, 120) : "unknown reason") + '</span></div>';
+        const again = el("button", null, "Try again");
+        again.style.cssText = "min-height:44px;margin-top:10px";
+        again.onclick = () => { INDEX = null; switchTab("chapters"); };
+        nav.appendChild(again);
+      });
+    }
+    window.scrollTo(0, 0);
+  }
+  if (name === "quiz") { showQuiz(); return; }
+  if (name === "saved") {
+    if (Object.keys(allMarks()).length) showMarks(); else showNotes();
+    return;
+  }
+  if (name === "more") { showMore(); return; }
+  if (name === "read") { window.scrollTo(0, 0); const r = document.getElementById("reader"); if (r) r.focus({ preventScroll: true }); }
+}
+document.querySelectorAll(".tabbar button").forEach(b => {
+  b.onclick = () => switchTab(b.dataset.tab);
+});
+function syncBarHeight() {
+  const t = document.querySelector(".tabbar");
+  if (!t) return;
+  const h = Math.round(t.getBoundingClientRect().height);
+  if (h > 0) document.documentElement.style.setProperty("--barh", h + "px");
+}
+syncBarHeight();
+window.addEventListener("resize", syncBarHeight);
+window.addEventListener("orientationchange", () => setTimeout(syncBarHeight, 250));
+setTimeout(syncBarHeight, 600);
+
+function showMore() {
+  openPanel("More", b => {
+    const size = el("div", "mrow");
+    size.innerHTML = "<b>Text size</b><span class=grow></span>";
+    const minus = el("button", null, "A-"), plus = el("button", null, "A+");
+    minus.onclick = () => document.getElementById("btnSize").click();
+    plus.onclick = () => { document.getElementById("btnSize").click(); document.getElementById("btnSize").click(); };
+    size.appendChild(minus); size.appendChild(plus);
+    b.appendChild(size);
+
+    const dark = el("div", "mrow");
+    dark.innerHTML = "<b>Night mode</b><span class=grow></span>";
+    const dk = el("button", null, document.body.classList.contains("dark") ? "On" : "Off");
+    dk.onclick = () => { document.getElementById("btnDark").click(); dk.textContent = document.body.classList.contains("dark") ? "On" : "Off"; };
+    dark.appendChild(dk);
+    b.appendChild(dark);
+
+    const topics = el("div", "mrow");
+    topics.innerHTML = "<b>Topics</b><span class=grow>Seventeen themes across the Quran</span>";
+    const tb = el("button", null, "Open");
+    tb.onclick = () => document.getElementById("btnTopics").click();
+    topics.appendChild(tb);
+    b.appendChild(topics);
+
+    const quiz = el("div", "mrow");
+    quiz.innerHTML = "<b>Guess the surah</b><span class=grow>A short quiz from the commentary</span>";
+    const qb = el("button", null, "Play");
+    qb.onclick = () => document.getElementById("btnQuiz").click();
+    quiz.appendChild(qb);
+    b.appendChild(quiz);
+
+    const build = el("div", "mrow");
+    build.innerHTML = "<b>App version</b><span class=grow>Bayan " + (typeof BUILD !== "undefined" ? BUILD : "r77") + "</span>";
+    b.appendChild(build);
+
+    const refresh = el("div", "mrow");
+    refresh.innerHTML = "<b>Refresh the app</b><span class=grow>If a new screen or button is missing, use this once</span>";
+    try {
+      var bs=document.createElement("div");
+      bs.className="srow"; bs.style.cssText="font-size:12.5px;opacity:.7;padding:8px 2px";
+      bs.textContent="Build " + BUILD + (document.getElementById("view-read") && window.innerWidth > 860 ? " · desktop" : "");
+      refresh.parentNode.insertBefore(bs, refresh);
+    } catch(e) {}
+    const rf = el("button", null, "Refresh");
+    rf.onclick = async () => {
+      try {
+        if ("caches" in window) { const ks = await caches.keys(); await Promise.all(ks.map(k => caches.delete(k))); }
+        if ("serviceWorker" in navigator) { const rs = await navigator.serviceWorker.getRegistrations(); await Promise.all(rs.map(r => r.unregister())); }
+      } catch (e) {}
+      location.reload(true);
+    };
+    refresh.appendChild(rf);
+    b.appendChild(refresh);
+
+    b.appendChild(el("div", "rellab", "Get the app"));
+    const IN_APP = (location.hostname === "bayan.local");
+    const APK_URL = "https://github.com/shehuabubakarniasse1086-art/bayan-builds/releases/latest";
+    [["Web", "Open now", APP_URL],
+     ["Android", IN_APP ? "You are using it" : "Free download, 11 MB, works offline", IN_APP ? "" : APK_URL],
+     ["iPhone and iPad", "Use it in Safari, then Add to Home Screen", APP_URL],
+     ["Windows and Mac", "Use it in your browser for now", APP_URL]]
+      .forEach(([name, state, link]) => {
+        const r = el("div", "mrow");
+        r.innerHTML = "<b>" + name + "</b><span class=grow>" + state + "</span>";
+        if (link) {
+          const go = el("button", null, "Open");
+          go.onclick = () => window.open(link, "_blank");
+          r.appendChild(go);
+        }
+        b.appendChild(r);
+      });
+    b.appendChild(el("div", "rellab", "Bayan"));
+    [["Get updates", "A monthly note by email", showUpdates],
+     ["Support Bayan", "Help pay the store fees", showSupport],
+     ["How Bayan works", "The four ways in, in one place", showWelcomeGuide],
+     ["Contact and requests", "Ask for a feature or report a problem", showContact],
+     ["About Bayan", "Built by, dedication, sources", showCredits]]
+      .forEach(([name, state, fn]) => {
+        const r = el("div", "mrow");
+        r.innerHTML = "<b>" + name + "</b><span class=grow>" + state + "</span>";
+        const go = el("button", null, "Open");
+        go.onclick = fn;
+        r.appendChild(go);
+        b.appendChild(r);
+      });
+    const sig = el("p", null, BAYAN_BUILDER + " · " + BAYAN_DEDICATION + ".");
+    sig.style.marginTop = "14px"; sig.style.fontSize = "12.5px"; sig.style.color = "var(--muted)";
+    b.appendChild(sig);
+  });
+}
+$("#btnSaved").onclick = () => { if (Object.keys(allMarks()).length) showMarks(); else showNotes(); };
+function paintHomeFoot(){
+  const f=document.getElementById("homefoot"); if(!f || f.dataset.done) return; f.dataset.done="1";
+  [["How Bayan works",showWelcomeGuide],["Get updates",showUpdates],["Support Bayan",showSupport],["Contact and requests",showContact],["About Bayan",showCredits]]
+    .forEach(([t,fn])=>{ const b=el("button",null,t); b.onclick=fn; f.appendChild(b); });
+  const by=el("div","hfcred","Built by "+BAYAN_BUILDER); by.style.fontWeight="600"; f.appendChild(by);
+  const c=el("div","hfcred",BAYAN_DEDICATION+"."); f.appendChild(c);
+  const wc=document.querySelector("#welcome .wcredit");
+  if(wc) wc.textContent="Built by "+BAYAN_BUILDER+" · "+BAYAN_DEDICATION;
+}
+window.addEventListener("load", () => { paintHomeFoot(); if (window.renderHero) renderHero(); if (window.paintRing) paintRing(); if (window.renderList) renderList(""); wireAudioControls(); });
+$("#btnSize").onclick = () => {
+  const cur = getLS(LS.size, 17); const next = cur >= 22 ? 16 : cur + 1;
+  setLS(LS.size, next); document.documentElement.style.setProperty("--base", next + "px");
+  toast("Text size " + next + "px");
+};
+$("#btnDark").onclick = () => {
+  const on = !document.body.classList.contains("dark");
+  document.body.classList.toggle("dark", on);
+  $("#btnDark").textContent = on ? "Light" : "Dark";
+  setLS(LS.dark, on);
+};
+$("#prev").onclick = () => stepVerse(-1);
+$("#next").onclick = () => stepVerse(1);
+$("#go").onclick = () => { const v = parseInt($("#jump").value, 10); if (v > 0) gotoVerse(v); };
+$("#jump").addEventListener("keydown", e => { if (e.key === "Enter") $("#go").click(); });
+$("#resume").onclick = () => { const last = getLS(LS.last, null); if (last && last.n) loadChapter(last.n, last.verse); else toast("No reading position yet"); };
+const verseObserver = new IntersectionObserver(entries => {
+  entries.forEach(en => {
+    if (!en.isIntersecting) return;
+    const v = +en.target.dataset.verse;
+    if (v && v !== CUR_VERSE) { CUR_VERSE = v; updatePos(); setProgress(CUR_N, v); tickRead(CUR_N, v); }
+  });
+}, { rootMargin: "-40% 0px -55% 0px", threshold: 0 });
+
+let _scrollT = null;
+window.addEventListener("scroll", () => {
+  if (!LISTEN || !audioEl || audioEl.paused) return;
+  clearTimeout(_scrollT);
+  _scrollT = setTimeout(() => {
+    const playing = audioKey ? +audioKey.split(":")[1] : null;
+    if (playing && CUR_VERSE && playing !== CUR_VERSE) showMoveChip(playing);
+  }, 1100);
+  const h = document.documentElement;
+  const p = h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight);
+  $("#prog").style.width = Math.min(100, p * 100).toFixed(1) + "%";
+}, { passive: true });
+window.addEventListener("hashchange", () => {
+  const m = location.hash.match(/^#v(\d+)$/); if (m) gotoVerse(+m[1], true);
+});
+
+/* ---------- boot ---------- */
+/* USAGE COUNTING: one quiet ping per open, no names, no ads. Device id is random. */
+var BAYAN_METRICS = "https://bayan-metrics.fihr-ai.workers.dev/ping";
+var BAYAN_V = "r69";
+function bayanDeviceId(){ try { var v=localStorage.getItem("bayan_did");
+  if(!v){ v = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : ("d"+Date.now()+Math.random().toString(16).slice(2)); localStorage.setItem("bayan_did", v); }
+  return v; } catch(e){ return "nostore"; } }
+function bayanPing(kind, surah){
+  try {
+    var src = new URLSearchParams(location.search).get("s") || "direct";
+    var plat = (location.hostname === "bayan.local") ? "android" : ((/iPhone|iPad|iPod/.test(navigator.userAgent)) ? "ios" : "web");
+    fetch(BAYAN_METRICS, { method:"POST", headers:{ "content-type":"application/json" }, keepalive:true,
+      body: JSON.stringify({ d: bayanDeviceId(), s: src, p: plat, k: kind || "open", n: surah || 0, v: BAYAN_V })
+    }).catch(function(){});
+  } catch(e){}
+}
+var BAYAN_SEEN = {};
+function bayanLogRead(n){ if(BAYAN_SEEN[n]) return; BAYAN_SEEN[n]=1; bayanPing("read", n); }
+
+(async function boot() {
+  bayanPing("open");
+  document.documentElement.style.setProperty("--base", getLS(LS.size, 17) + "px");
+  if (getLS(LS.dark, false)) { document.body.classList.add("dark"); $("#btnDark").textContent = "Light"; }
+  try {
+    await getIndex();
+    renderList("");
+    const last = getLS(LS.last, null);
+    const start = (last && last.n) ? last.n : 1;
+    await loadChapter(start, last && last.n === start ? last.verse : null);
+  } catch (e) {
+    $("#reader").innerHTML = '<div class="empty">The library could not be loaded. Please try again.</div>';
+  }
+  if ("serviceWorker" in navigator) {
+    let reloaded = false;
+    navigator.serviceWorker.addEventListener("message", (e) => {
+      if (e.data && e.data.type === "sw-activated" && !reloaded && !sessionStorage.getItem("sw-reloaded")) {
+        reloaded = true; sessionStorage.setItem("sw-reloaded", "1"); location.reload();
+      }
+    });
+    navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).then((r) => r.update()).catch(() => {});
+  }
+})();
+</script>
+
+<script>
+/* GUIDED PLANS: curated by tafsir theme, not chapter order */
+var PLAN_LIST = [
+ {id:"sabr", t:"Patience in Hard Times", d:"Seven days through the verses people reach for when life presses in.", days:[["2:153","2:155","2:156"],["2:157","3:139","3:146"],["94:5","94:6","94:7"],["39:10","39:53","13:24"],["29:2","29:3","47:31"],["12:18","12:83","12:86"],["21:83","21:84","21:87"]]},
+ {id:"mercy", t:"Mercy and Forgiveness", d:"What the tafsir says about returning after failure.", days:[["39:53","7:156","15:49"],["25:70","4:110","4:111"],["2:222","3:135","42:25"],["11:90","6:54","12:53"],["20:82","5:39","66:8"],["53:32","16:18","35:45"],["40:60","2:186","50:16"]]},
+ {id:"rizq", t:"Provision and Trust", d:"Rizq, work, giving and the verse that says no creature is forgotten.", days:[["65:2","65:3","51:58"],["11:6","29:60","67:15"],["2:261","2:245","34:39"],["62:9","62:10","63:10"],["7:31","17:26","25:67"],["92:5","92:6","92:7"],["3:37","3:173","9:51"]]},
+ {id:"anbiya", t:"Stories of the Prophets", d:"Ibrahim, Yusuf, Musa, Isa and Nuh, read through the commentary.", days:[["21:51","21:52","21:54"],["21:66","21:67","21:69"],["12:4","12:5","12:6"],["28:7","28:8","28:9"],["20:25","20:26","20:28"],["3:45","3:46","3:47"],["11:25","11:26","11:27"]]},
+ {id:"dhikr", t:"Gratitude and Remembrance", d:"A week of thanks, dhikr and the verses of the heart at rest.", days:[["2:152","14:7","16:114"],["2:45","13:28","33:41"],["3:190","3:191","4:103"],["30:17","30:18","33:42"],["55:13","55:16","55:18"],["7:205","17:110","76:25"],["31:12","16:18","27:19"]]},
+ {id:"khatm", t:"A Juz a Day", d:"Thirty days, one juz each. The whole Quran with its commentary in a month.", days:[["1:1"], ["2:142"], ["2:253"], ["3:93"], ["4:24"], ["4:148"], ["5:82"], ["6:111"], ["7:88"], ["8:41"], ["9:93"], ["11:6"], ["12:53"], ["15:1"], ["17:1"], ["18:75"], ["21:1"], ["23:1"], ["25:21"], ["27:56"], ["29:46"], ["33:31"], ["36:28"], ["39:32"], ["41:47"], ["46:1"], ["51:31"], ["58:1"], ["67:1"], ["78:1"]]}
+];
+var PROG_KEY = "h12-planprog", PLAN_SEL = "h12-plansel";
+function plProg(){ try{ return JSON.parse(localStorage.getItem(PROG_KEY)||"{}"); }catch(e){ return {}; } }
+function plDone(id){ return plProg()[id]||{}; }
+function plCount(id){ var d=plDone(id), n=0; for(var k in d){ if(d[k]) n++; } return n; }
+function plNext(id){ var d=plDone(id), p=PLAN_LIST.filter(function(x){return x.id===id;})[0]; if(!p) return 0;
+  for(var i=0;i<p.days.length;i++){ if(!d[i]) return i; } return p.days.length-1; }
+function plMark(id,i,on){ var a=plProg(); a[id]=a[id]||{}; if(on) a[id][i]=1; else delete a[id][i];
+  localStorage.setItem(PROG_KEY, JSON.stringify(a)); }
+function plOpen(sheet){ sheet.hidden=false; document.body.style.overflow="hidden"; }
+function plClose(){ document.getElementById("plansSheet").hidden=true; document.body.style.overflow=""; }
+
+function plRenderHome(){
+  document.getElementById("plansCrumb").textContent="";
+  var b=document.getElementById("plansBody");
+  var h='<h2>Guided plans</h2><p class="lede">Built around what the tafsir actually says, so a week of reading holds together. Three verses a day, about five minutes.</p>';
+  PLAN_LIST.forEach(function(p){
+    var done=plCount(p.id), tot=p.days.length, pct=Math.round(done/tot*100);
+    h+='<div class="pcard"><h3>'+p.t+'</h3><p>'+p.d+'</p><div class="pbar"><i style="width:'+pct+'%"></i></div>'+
+       '<div class="prow"><span>'+done+' of '+tot+' days</span><button data-plan="'+p.id+'">'+(done? (done>=tot?"Review":"Continue") : "Start")+'</button></div></div>';
+  });
+  b.innerHTML=h;
+  b.querySelectorAll("[data-plan]").forEach(function(btn){ btn.onclick=function(){ plRenderPlan(btn.getAttribute("data-plan")); }; });
+}
+
+function plRenderPlan(id){
+  var p=PLAN_LIST.filter(function(x){return x.id===id;})[0]; if(!p) return;
+  document.getElementById("plansCrumb").textContent=p.t;
+  var d=plDone(id), h='<h2>'+p.t+'</h2><p class="lede">'+p.d+'</p>';
+  p.days.forEach(function(refs,i){
+    var lbl=refs.map(function(r){ return r.replace(":"," verse "); }).join(", ");
+    h+='<div class="pday'+(d[i]?" done":"")+'"><div class="n">'+(i+1)+'</div><div class="t">'+lbl+
+       '<small>Tap to read these with the tafsir</small></div>'+
+       '<button data-go="'+i+'" class="'+(d[i]?"ok":"")+'">'+(d[i]?"Done":"Read")+'</button></div>';
+  });
+  document.getElementById("plansBody").innerHTML=h;
+  var body=document.getElementById("plansBody");
+  body.querySelectorAll("[data-go]").forEach(function(btn){
+    btn.onclick=function(e){ e.stopPropagation(); var i=+btn.getAttribute("data-go");
+      plMark(id,i,true); plClose(); plGoVerse(p.days[i][0]); };
+  });
+}
+
+async function plGoVerse(ref){
+  var a=ref.split(":"), s=+a[0], v=+a[1];
+  try{ await loadChapter(s,v); switchTab("read"); }catch(e){ toast("Could not open that verse"); }
+}
+
+function plPaintEntry(){
+  var box=document.getElementById("planEntry"); if(!box) return;
+  var prog=plProg(), active=null, best=0;
+  PLAN_LIST.forEach(function(p){ var n=plCount(p.id); if(n>0 && n<p.days.length && n>best){ best=n; active=p; } });
+  var p2=active||PLAN_LIST[0];
+  var resume = "Six plans. Three verses a day, built around the tafsir.";
+  box.innerHTML='<button id="btnPlans"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M8 8h7M8 12h7"/></svg>'+
+    '<span style="flex:1"><b>'+(active? "Continue: "+p2.t : "Guided reading plans")+'</b>'+
+    '<span>'+(active? (best+" of "+p2.days.length+" days done. Pick it up where you stopped.") : resume)+'</span></span>'+
+    '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></button>';
+  document.getElementById("btnPlans").onclick=function(){
+    plOpen(document.getElementById("plansSheet"));
+    if(active) plRenderPlan(active.id); else plRenderHome();
+  };
+}
+document.getElementById("plansBack").onclick=function(){
+  var crumb=document.getElementById("plansCrumb").textContent;
+  if(crumb){ plRenderHome(); } else { plClose(); }
+};
+setTimeout(plPaintEntry, 400);
+var _oldMore = window.showMore;
+window.showMore = function(){
+  if(_oldMore) _oldMore.apply(this, arguments);
+  setTimeout(function(){
+    var host=document.getElementById("view-more")||document.querySelector("main");
+    if(!host || document.getElementById("morePlans")) return;
+    var b=document.createElement("button");
+    b.id="morePlans"; b.textContent="Guided reading plans";
+    b.style.cssText="width:100%;margin:10px 0 0;padding:12px;border:1px solid var(--line);background:#fff;border-radius:11px;font:inherit;color:var(--navy)";
+    b.onclick=function(){ plOpen(document.getElementById("plansSheet")); plRenderHome(); };
+    host.appendChild(b);
+  },60);
+};
+</script>
+
+
+<div id="offbar">You are offline. Chapters you have opened still read normally.</div>
+<div id="welcome" hidden><div class="wb">
+  <button class="wx" data-w="skip" aria-label="Close">×</button>
+  <h2>Bayan. Read the Quran with the tafsir beside it.</h2>
+  <p>Verse first, then what Ibn Kathir said about it, in plain paragraphs. Pick a way in. It takes ten seconds.</p>
+  <button data-w="vod"><b>Verse of the day</b><span>One verse, with its commentary, right now</span></button>
+  <button data-w="plan"><b>Start a seven day plan</b><span>Three verses a day, built around a theme</span></button>
+  <button data-w="chap"><b>Choose a chapter</b><span>All 114, with the Arabic and tafsir</span></button>
+  <button class="wskip" data-w="skip">Just let me read</button>
+  <p class="wcredit"></p>
+</div></div>
+
+
+<script>
+/* UX25 */
+(function(){
+  var LS_W = "h12-welcomed";
+  var JUZ = [[1,1],[2,142],[2,253],[3,93],[4,24],[4,148],[5,82],[6,111],[7,88],[8,41],[9,93],[11,6],[12,53],[15,1],[17,1],[18,75],[21,1],[23,1],[25,21],[27,56],[29,46],[33,31],[36,28],[39,32],[41,47],[46,1],[51,31],[58,1],[67,1],[78,1]];
+
+  /* 1. where am I: juz and share of the Quran in the position bar */
+  var baseUpdatePos = window.updatePos;
+  window.updatePos = function(){
+    if (baseUpdatePos) baseUpdatePos.apply(this, arguments);
+    try{
+      if (!CUR || !INDEX || !INDEX.surahs) return;
+      var before = 0, total = 0;
+      INDEX.surahs.forEach(function(s){
+        if (s.n < CUR.surah) before += s.verses;
+        total += s.verses;
+      });
+      var abs = before + (CUR_VERSE || 1);
+      var juz = 1;
+      JUZ.forEach(function(j, i){
+        if (CUR.surah > j[0] || (CUR.surah === j[0] && (CUR_VERSE || 1) >= j[1])) juz = i + 1;
+      });
+      var pct = Math.max(1, Math.round(abs / total * 100));
+      var p = document.getElementById("pos");
+      if (p) p.textContent = window.innerWidth < 480 ? "Ayah " + CUR_VERSE + " \u00b7 J" + juz + " \u00b7 " + pct + "%" : "Ayah " + CUR_VERSE + " \u00b7 Juz " + juz + " \u00b7 " + pct + "%";
+    }catch(e){}
+  };
+
+  /* keep the position line true after a jump or a scroll */
+  var baseLoad = window.loadChapter;
+  window.loadChapter = function(){
+    var r = baseLoad ? baseLoad.apply(window, arguments) : null;
+    [60, 400, 1200].forEach(function(t){ setTimeout(function(){ try{ updatePos(); }catch(e){} }, t); });
+    return r;
+  };
+  (function(){
+    var t = null;
+    window.addEventListener("scroll", function(){
+      if (t) return;
+      t = setTimeout(function(){ t = null; try{ updatePos(); }catch(e){} }, 220);
+    }, {passive:true});
+  })();
+
+  /* 2. follow along: the verse being recited stays highlighted */
+  var basePlay = window.playVerse;
+  var clearPlaying = function(){ document.querySelectorAll(".card.playing").forEach(function(c){ c.classList.remove("playing"); }); };
+  window.playVerse = function(ch, v){
+    if (basePlay) basePlay.apply(window, arguments);
+    try{
+      clearPlaying();
+      var card = document.getElementById("v" + v);
+      if (card){
+        card.classList.add("playing");
+        var r = card.getBoundingClientRect();
+        if (r.top < 70 || r.bottom > (window.innerHeight - 40)){
+          card.scrollIntoView({behavior:"smooth", block:"center"});
+        }
+      }
+    }catch(e){}
+  };
+  var baseStop = window.stopAudio;
+  window.stopAudio = function(){ clearPlaying(); if (baseStop) baseStop.apply(window, arguments); };
+
+  /* 3. thumbs: swipe a verse, or arrow keys on a keyboard */
+  (function(){
+    var reader = document.getElementById("reader");
+    if (!reader) return;
+    var x0 = 0, y0 = 0, t0 = 0, tracked = false;
+    reader.addEventListener("touchstart", function(e){
+      if (e.touches.length !== 1) return;
+      var t = e.touches[0];
+      if (t.target.closest("textarea, input, audio, .scale, button")) { tracked = false; return; }
+      x0 = t.clientX; y0 = t.clientY; t0 = Date.now(); tracked = true;
+    }, {passive:true});
+    reader.addEventListener("touchend", function(e){
+      if (!tracked) return;
+      tracked = false;
+      var t = e.changedTouches[0], dx = t.clientX - x0, dy = t.clientY - y0, dt = Date.now() - t0;
+      if (dt > 700 || Math.abs(dx) < 55 || Math.abs(dy) > 45) return;
+      try{ stepVerse(dx < 0 ? 1 : -1); }catch(err){}
+    }, {passive:true});
+    document.addEventListener("keydown", function(e){
+      if (e.target && /INPUT|TEXTAREA/.test(e.target.tagName)) return;
+      if (document.getElementById("plansSheet") && !document.getElementById("plansSheet").hidden) return;
+      if (e.key === "ArrowRight") { try{ stepVerse(1); }catch(err){} }
+      if (e.key === "ArrowLeft") { try{ stepVerse(-1); }catch(err){} }
+    });
+  })();
+
+  /* 4. offline honesty */
+  function paintOff(){ var b = document.getElementById("offbar"); if (b) b.classList.toggle("on", !navigator.onLine); }
+  window.addEventListener("online", paintOff); window.addEventListener("offline", paintOff);
+  paintOff();
+
+  /* 5. first run orientation, once */
+  function openWelcome(){ var w = document.getElementById("welcome"); if (w) w.hidden = false; }
+  // The welcome explains the four ways in, but it showed only once on first launch.
+  // This reopens it on demand, so the explanation is never lost.
+  function showWelcomeGuide(){ try { closePanel(); } catch (e) {} openWelcome(); }
+  function closeWelcome(){ var w = document.getElementById("welcome"); if (w) w.hidden = true; }
+  document.querySelectorAll("#welcome [data-w]").forEach(function(btn){
+    btn.onclick = function(){
+      var k = btn.getAttribute("data-w");
+      localStorage.setItem(LS_W, "1"); closeWelcome();
+      if (k === "vod"){
+        try{ var pick = vodPick ? vodPick() : null; if (pick) { loadChapter(pick.s || 1, pick.v || 1); } }catch(e){}
+      } else if (k === "plan"){
+        try{ document.getElementById("btnPlans").click(); }catch(e){}
+      } else if (k === "chap"){
+        try{ switchTab("chapters"); }catch(e){}
+      }
+    };
+  });
+  if (!localStorage.getItem(LS_W)) setTimeout(openWelcome, 900);
+  window.__ux = { openWelcome: openWelcome, clearPlaying: clearPlaying };
+})();
+</script>
+
+<button id="tafsirChip" type="button">Tafsir of this verse</button>
+
+<script>
+/* UX27: keep my place, reach the commentary, never show a blank page */
+(function(){
+  var PLACE = "h12-place", OPENED = "h12-opened";
+
+  function read(k, d){ try{ return JSON.parse(localStorage.getItem(k) || JSON.stringify(d)); }catch(e){ return d; } }
+  function write(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+
+  function skeleton(){
+    var r = document.getElementById("reader"); if (!r) return;
+    var box = document.createElement("div"); box.id = "skwrap";
+    box.innerHTML = '<div class="sk"><i></i><i></i><i></i><i></i></div><div class="sk"><i></i><i></i><i></i><i></i></div><div class="sk"><i></i><i></i><i></i></div>';
+    r.innerHTML = ""; r.appendChild(box);
+  }
+
+  var baseLoad = window.loadChapter, resumedOnce = false;
+  window.loadChapter = function(n, verse){
+    var want = verse, restored = 0;
+    if (!want){
+      var p = read(PLACE, {});
+      if (p[n] && p[n] > 1) { want = p[n]; restored = p[n]; }
+    }
+    var known = (typeof CHAPTERS !== "undefined" && CHAPTERS) ? CHAPTERS[n] : null;
+    if (!known) skeleton();
+    var out = baseLoad ? baseLoad.call(window, n, want) : null;
+    Promise.resolve(out).then(function(){
+      var sk = document.getElementById("skwrap"); if (sk) sk.remove();
+      if (restored && !resumedOnce){
+        resumedOnce = true;
+        setTimeout(function(){ try{ toast("Back to verse " + restored + " where you stopped"); }catch(e){} }, 700);
+      }
+    }).catch(function(){});
+    return out;
+  };
+
+  /* remember the verse at the top of the screen, quietly */
+  var saveT = null;
+  window.addEventListener("scroll", function(){
+    if (saveT) return;
+    saveT = setTimeout(function(){
+      saveT = null;
+      try{
+        if (typeof CUR_N === "undefined" || !CUR_VERSE) return;
+        var p = read(PLACE, {});
+        p[CUR_N] = CUR_VERSE;
+        var keys = Object.keys(p); if (keys.length > 130) delete p[keys[0]];
+        write(PLACE, p);
+      }catch(e){}
+    }, 900);
+  }, {passive:true});
+
+  /* a way straight to the commentary of the verse you are on */
+  var chip = document.getElementById("tafsirChip");
+  function paintChip(){
+    if (!chip) return;
+    var card = document.getElementById("v" + (typeof CUR_VERSE !== "undefined" ? CUR_VERSE : 0));
+    var first = card ? card.querySelector("p") : null;
+    var on = !!(card && CUR);
+    if (on && first){
+      var t = first.getBoundingClientRect().top;
+      on = t > window.innerHeight * 0.78;
+    }
+    chip.classList.toggle("on", on);
+    if (on) chip.textContent = "Tafsir of verse " + CUR_VERSE;
+  }
+  window.addEventListener("scroll", function(){ paintChip(); }, {passive:true});
+  var basePos = window.updatePos;
+  window.updatePos = function(){ if (basePos) basePos.apply(window, arguments); paintChip(); };
+  if (chip) chip.onclick = function(){
+    try{
+      var card = document.getElementById("v" + CUR_VERSE);
+      if (!card) return;
+      var first = card.querySelector("p");
+      var y = (first ? first.getBoundingClientRect().top : card.getBoundingClientRect().top) + window.scrollY - 84;
+      window.scrollTo({top: y, behavior: "smooth"});
+    }catch(e){}
+  };
+
+  /* which chapters this phone already holds, shown honestly in the list */
+  var baseRenderList = window.renderList;
+  window.renderList = function(){
+    if (baseRenderList) baseRenderList.apply(window, arguments);
+    try{
+      var opened = read(OPENED, []);
+      document.querySelectorAll("#nav .ch").forEach(function(b){
+        var n = +(b.querySelector("b") || {}).textContent;
+        if (opened.indexOf(n) >= 0 && !b.querySelector(".off")){
+          var t = document.createElement("span"); t.className = "off"; t.textContent = "offline";
+          b.appendChild(t);
+        }
+      });
+    }catch(e){}
+  };
+  var baseLoadForMark = window.loadChapter;
+  window.loadChapter = function(n){
+    try{ var o = read(OPENED, []); if (o.indexOf(+n) < 0){ o.push(+n); write(OPENED, o.slice(-114)); } }catch(e){}
+    return baseLoadForMark.apply(window, arguments);
+  };
+  setTimeout(paintChip, 600);
+  window.__ux27 = { skeleton: skeleton };
+})();
+</script>
+
+
+<script>
+/* Bayan quiz, richer engine: seven question kinds, levels, scoring, best scores. */
+(function(){
+  var CSS = [
+    "#quizSheet{position:fixed;inset:0;z-index:75;background:var(--paper);overflow:auto;overflow-x:hidden;padding:16px 20px 130px;scrollbar-gutter:stable both-edges}",
+    "#quizSheet[hidden]{display:none}",
+    "#quizSheet .qz-in{max-width:720px;margin:0 auto;padding:0 2px}",
+    "#quizSheet .qz-top{display:flex;align-items:center;gap:10px;font-size:12.5px;color:#4a4239;margin-bottom:10px;flex-wrap:wrap}",
+    "#quizSheet .qz-top .grow{flex:1}",
+    "#quizSheet .qz-top button{min-height:44px}",
+    "#quizSheet h2{font-family:var(--serif);color:var(--navy);font-size:23px;margin:6px 0 6px}",
+    "#quizSheet p.lede{font-size:13.5px;color:var(--body);line-height:1.55;margin:0 0 16px}",
+    "#quizSheet .qz-bar{height:8px;border-radius:99px;background:#DCD3C4;overflow:hidden;margin:0 0 18px}",
+    "#quizSheet .qz-bar i{display:block;height:100%;background:var(--burgundy);border-radius:99px;transition:width .25s}",
+    "#quizSheet .lvl{width:100%;display:flex;align-items:center;gap:12px;text-align:left;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 15px;margin:0 0 10px;font:inherit;color:var(--navy);min-height:56px}",
+    "#quizSheet .lvl b{display:block;font-size:14.5px;color:var(--navy)}",
+    "#quizSheet .lvl span{display:block;font-size:12px;color:#5b5348;margin-top:2px}",
+    "#quizSheet .lvl.on{border-color:var(--burgundy);box-shadow:inset 0 0 0 1px var(--burgundy)}",
+    "#quizSheet .go{width:100%;min-height:50px;border:0;border-radius:12px;background:var(--burgundy);color:#fff;font:inherit;font-size:15px;font-weight:600;margin:14px 0 0}",
+    "#quizSheet .qz-q{font-size:16.5px;line-height:1.65;color:var(--body);white-space:pre-line;margin:0 0 16px}",
+    "#quizSheet .qz-q .ar{font-family:var(--arabic);font-size:23px;line-height:2;direction:rtl;text-align:right;color:var(--navy);display:block;margin:8px 0}",
+    "#quizSheet .opt{width:100%;display:flex;gap:11px;align-items:center;text-align:left;background:#fff;border:1px solid var(--line);border-radius:12px;padding:13px 14px;margin:0 0 9px;font:inherit;font-size:14.5px;color:var(--body);min-height:52px}",
+    "#quizSheet .opt .k{width:24px;height:24px;flex:0 0 24px;border-radius:99px;border:1px solid var(--line);display:grid;place-items:center;font-size:12px;color:var(--muted)}",
+    "#quizSheet .opt.right{border-color:#2f7d52;background:#eef7f1}",
+    "#quizSheet .opt.right .k{background:#2f7d52;border-color:#2f7d52;color:#fff}",
+    "#quizSheet .opt.wrong{border-color:#a8402f;background:#fbeeeb}",
+    "#quizSheet .opt.wrong .k{background:#a8402f;border-color:#a8402f;color:#fff}",
+    "#quizSheet .opt[disabled]{opacity:.55}",
+    "#quizSheet .fb{border-left:3px solid var(--burgundy);background:#fff;border-radius:0 10px 10px 0;padding:12px 14px;margin:14px 0 0;font-size:13.5px;line-height:1.6;color:var(--body)}",
+    "#quizSheet .fb b{color:var(--navy)}",
+    "#quizSheet .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}",
+    "#quizSheet .row button{min-height:46px;flex:1;border-radius:11px;border:1px solid var(--line);background:#fff;font:inherit;font-size:14px;color:var(--navy);padding:0 14px}",
+    "#quizSheet .row button.primary{background:var(--navy);border-color:var(--navy);color:#fff}",
+    "#quizSheet .score{font-family:var(--serif);font-size:52px;line-height:1;color:var(--navy);margin:6px 0 4px}",
+    "#quizSheet .miss{border-top:1px solid var(--line);padding:11px 0;font-size:13px;color:var(--body)}",
+    "#quizSheet .miss b{color:var(--navy);display:block;font-size:13px}",
+    "#quizSheet .miss button{margin-top:7px;min-height:40px}",
+    "body.dark #quizSheet .lvl,body.dark #quizSheet .opt,body.dark #quizSheet .fb,body.dark #quizSheet .row button{background:#1b2128;color:#e9e3d8;border-color:#2b333c}",
+    "body.dark #quizSheet .opt.right{background:#16301f;border-color:#2f7d52}",
+    "body.dark #quizSheet .opt.wrong{background:#33191a;border-color:#a8402f}"
+  ].join("\n");
+  var st = document.createElement("style"); st.textContent = CSS; document.head.appendChild(st);
+
+  var BANK = null, S = { level: "mixed", queue: [], i: 0, score: 0, miss: [] };
+  function lget(k, d) { try { var v = localStorage.getItem(k); return v === null ? d : v; } catch (e) { return d; } }
+  function lset(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function node() { return document.getElementById("quizSheet"); }
+  function esc2(x) { return (window.esc ? window.esc(x) : String(x)); }
+
+  async function bank() {
+    if (BANK) return BANK;
+    try { var c = await cacheGet("quiz3"); if (c && c.items && c.items.length) { BANK = c; return c; } } catch (e) {}
+    var r = await fetch("quiz3.json?b=" + BUILD, { cache: "no-cache" });
+    if (!r.ok) throw new Error("quiz " + r.status);
+    var j = await r.json();
+    if (!j || !j.items || !j.items.length) throw new Error("empty");
+    BANK = j; try { cachePut("quiz3", j); } catch (e) {}
+    return j;
+  }
+
+  function build(data) {
+    var q = node();
+    if (!q) { q = document.createElement("div"); q.id = "quizSheet"; document.body.appendChild(q); }
+    q.hidden = false; document.body.style.overflow = "hidden"; q.scrollTop = 0;
+    q.innerHTML = '<div class="qz-in">' + data + '</div>';
+    return q;
+  }
+  function close() { var q = node(); if (q) { q.hidden = true; q.style.display = "none"; } document.body.style.overflow = ""; }
+
+  function startScreen() {
+    var total = BANK && BANK.count ? BANK.count : 0;
+    var b = lget("bayan_quiz_best_mixed", 0), e = lget("bayan_quiz_best_easy", 0), h = lget("bayan_quiz_best_hard", 0);
+    var q = build(
+      '<div class="qz-top"><span>Quiz</span><span class="grow"></span><button id="qzClose">Close</button></div>' +
+      '<h2>Test what you know</h2>' +
+      '<p class="lede">' + (total ? total + ' questions' : 'Questions') + ' that test what the Quran actually says, not only where a line comes from: what Allah says in a named verse, how a verse continues, what a commentary passage is explaining, which theme a verse sits under, the Arabic opening of a surah, a verse number inside a surah, and what follows a surah. Ten to a round, no timer.</p>' +
+      '<button class="lvl" data-lv="easy"><span><b>Easy</b><span>Verses and order. Best score ' + e + '/10</span></span></button>' +
+      '<button class="lvl" data-lv="mixed"><span><b>Mixed</b><span>Everything, shuffled. Best score ' + b + '/10</span></span></button>' +
+      '<button class="lvl" data-lv="hard"><span><b>Hard</b><span>Arabic openings, verse numbers, themes. Best score ' + h + '/10</span></span></button>' +
+      '<button class="go" id="qzStart">Start</button>'
+    );
+    q.querySelectorAll(".lvl").forEach(function(btn) {
+      if (btn.dataset.lv === S.level) btn.classList.add("on");
+      btn.onclick = function() {
+        S.level = btn.dataset.lv;
+        q.querySelectorAll(".lvl").forEach(function(x) { x.classList.remove("on"); });
+        btn.classList.add("on");
+      };
+    });
+    q.querySelector("#qzClose").onclick = close;
+    q.querySelector("#qzStart").onclick = function() { round(); };
+  }
+
+  function round() {
+    var pool = BANK.items.filter(function(x) { return S.level === "mixed" ? true : x.d === S.level; });
+    if (pool.length < 10) pool = BANK.items.slice();
+    var bag = shuffle(pool), seen = {}, picks = [];
+    for (var i = 0; i < bag.length && picks.length < 10; i++) {
+      if (!seen[bag[i].t]) { seen[bag[i].t] = 1; picks.push(bag[i]); }
+    }
+    for (var j2 = 0; j2 < bag.length && picks.length < 10; j2++) { if (picks.indexOf(bag[j2]) < 0) picks.push(bag[j2]); }
+    S.queue = shuffle(picks);
+    S.i = 0; S.score = 0; S.miss = [];
+    question();
+  }
+
+  function question() {
+    var it = S.queue[S.i];
+    if (!it) return result();
+    var opts = shuffle(it.o.map(function(t, k) { return { t: t, k: k }; }));
+    var isArabic = it.t === "arabic";
+    var prompt = it.q.replace(/\n\n([\s\S]*)$/, function(m, body) {
+      if (isArabic) return '<span class="ar">' + esc2(body) + '</span>';
+      return '</p><p class="qz-q">\u201c' + esc2(body) + '\u201d';
+    });
+    var q = build(
+      '<div class="qz-top"><span>Question ' + (S.i + 1) + ' of ' + S.queue.length + '</span><span class="grow"></span><span>' + (S.level.charAt(0).toUpperCase() + S.level.slice(1)) + '</span><button id="qzClose">Close</button></div>' +
+      '<div class="qz-bar"><i style="width:' + Math.round((S.i / S.queue.length) * 100) + '%"></i></div>' +
+      '<p class="qz-q">' + prompt + '</p>' +
+      '<div id="qzOpts"></div><div id="qzFb"></div>'
+    );
+    q.querySelector("#qzClose").onclick = close;
+    var host = q.querySelector("#qzOpts");
+    opts.forEach(function(o, idx) {
+      var btn = document.createElement("button");
+      btn.className = "opt";
+      btn.innerHTML = '<span class="k">' + "ABCD"[idx] + '</span><span>' + esc2(o.t) + '</span>';
+      btn.onclick = function() { answer(it, o, host, q); };
+      host.appendChild(btn);
+    });
+  }
+
+  function answer(it, chosen, host, q) {
+    var right = chosen.k === it.a;
+    Array.prototype.forEach.call(host.children, function(btn) {
+      btn.disabled = true;
+      var label = btn.querySelector("span:last-child").textContent;
+      if (label === it.o[it.a]) btn.classList.add("right");
+      else if (label === chosen.t) btn.classList.add("wrong");
+    });
+    if (right) { S.score++; } else { S.miss.push(it); }
+    var fb = q.querySelector("#qzFb");
+    fb.innerHTML = '<div class="fb"><b>' + (right ? "Right" : "Not quite") + '</b><br>' + esc2(it.w) + '</div>' +
+      '<div class="row"><button id="qzRead">Read the verse</button>' +
+      '<button class="primary" id="qzNext">' + (S.i + 1 === S.queue.length ? "See score" : "Next question") + '</button></div>';
+    fb.querySelector("#qzRead").onclick = function() { close(); loadChapter(it.n, it.v); };
+    fb.querySelector("#qzNext").onclick = function() { S.i++; question(); };
+    q.scrollTop = q.scrollTop + 220;
+  }
+
+  function result() {
+    var key = "bayan_quiz_best_" + S.level;
+    var best = parseInt(lget(key, "0"), 10) || 0;
+    var record = S.score > best;
+    if (record) lset(key, String(S.score));
+    var line = S.score >= 9 ? "Almost flawless." : S.score >= 7 ? "Strong round." : S.score >= 5 ? "Getting there." : "Worth another round.";
+    var misses = S.miss.map(function(it) {
+      return '<div class="miss"><b>' + esc2(it.q.split("\n")[0]) + '</b>' + esc2(it.o[it.a]) + '<br><button data-n="' + it.n + '" data-v="' + it.v + '">Read it</button></div>';
+    }).join("");
+    var q = build(
+      '<div class="qz-top"><span>Result</span><span class="grow"></span><button id="qzClose">Close</button></div>' +
+      '<div class="score">' + S.score + ' of ' + S.queue.length + '</div>' +
+      '<p class="lede">' + line + (record ? " New best for this level." : " Best for this level: " + Math.max(best, S.score) + ".") + '</p>' +
+      (misses ? '<h2 style="font-size:16px;margin-top:18px">Worth another look</h2>' + misses : "") +
+      '<div class="row"><button id="qzAgain" class="primary">Play again</button><button id="qzMenu">Change level</button></div>'
+    );
+    q.querySelector("#qzClose").onclick = close;
+    q.querySelector("#qzAgain").onclick = function() { round(); };
+    q.querySelector("#qzMenu").onclick = function() { startScreen(); };
+    q.querySelectorAll(".miss button").forEach(function(b) {
+      b.onclick = function() { close(); loadChapter(parseInt(b.dataset.n, 10), parseInt(b.dataset.v, 10)); };
+    });
+  }
+
+  window.showQuiz = async function() {
+    var q = node();
+    if (!q) { q = document.createElement("div"); q.id = "quizSheet"; document.body.appendChild(q); }
+    q.hidden = false; q.style.display = "block"; document.body.style.overflow = "hidden";
+    q.innerHTML = '<div class="qz-in"><div class="qz-top"><span>Quiz</span><span class="grow"></span><button id="qzClose">Close</button></div><div class="qz-bar"><i style="width:40%"></i></div><p class="lede">Loading the questions</p></div>';
+    q.querySelector("#qzClose").onclick = close;
+    try { await bank(); startScreen(); }
+    catch (e) {
+      q.innerHTML = '<div class="qz-in"><div class="qz-top"><span>Quiz</span><span class="grow"></span><button id="qzClose">Close</button></div>' +
+        '<p class="lede">The questions did not load. Check your connection and open the quiz again.</p></div>';
+      q.querySelector("#qzClose").onclick = close;
+    }
+  };
+  window.quizClose = close;
+})();
+</script>
+
+<script>
+/* merge duplicate "About this surah" blocks into one */
+(function(){function mergeIntros(){
+  var list=document.querySelectorAll('#reader details.intro');
+  if(list.length<2) return;
+  var first=list[0];
+  for(var i=1;i<list.length;i++){
+    var d=list[i];
+    Array.prototype.slice.call(d.children).forEach(function(c){
+      if(c.tagName!=='SUMMARY') first.appendChild(c);
+    });
+    d.parentNode && d.parentNode.removeChild(d);
+  }
+}
+var r=document.getElementById('reader');
+if(r){ mergeIntros(); new MutationObserver(mergeIntros).observe(r,{childList:true,subtree:false}); }
+window.mergeIntros=mergeIntros;})();
+</script>
+<div id="updbar" hidden role="status" style="position:fixed;left:50%;transform:translateX(-50%);bottom:74px;z-index:9999;
+  background:#7A2E28;color:#fff;font:14px/1.35 system-ui,sans-serif;padding:12px 14px;border-radius:12px;
+  box-shadow:0 10px 24px rgba(0,0,0,.28);max-width:92vw;display:none;gap:10px;align-items:center">
+  <span id="updmsg">A newer version of Bayan is ready.</span>
+  <a id="updgo" href="?reset=1" role="button" style="border:0;border-radius:9px;padding:9px 14px;font:inherit;font-weight:600;background:#FBF5E9;color:#3B1F1B;text-decoration:none;display:inline-block">Update</a>
+  <button id="updlater" aria-label="Not now" style="background:none;border:0;color:#FBF5E9;font:700 18px/1 system-ui;padding:6px 2px;cursor:pointer">&#215;</button>
+</div>
+<script>
+(function(){
+  var SEEN = "bayan-build-seen";
+  var bar = document.getElementById("updbar");
+  var msg = document.getElementById("updmsg");
+  var go  = document.getElementById("updgo");
+  var later = document.getElementById("updlater");
+  if (!bar || !go) return;
+
+  async function hardRefresh(){
+    try {
+      var rs = await navigator.serviceWorker.getRegistrations();
+      for (var i = 0; i < rs.length; i++) {
+        try { if (rs[i].active) rs[i].active.postMessage("skip-waiting"); } catch (e) {}
+        try { if (rs[i].waiting) rs[i].waiting.postMessage("skip-waiting"); } catch (e) {}
+        await rs[i].unregister();
+      }
+    } catch (e) {}
+    try { var ks = await caches.keys(); for (var j = 0; j < ks.length; j++) { await caches.delete(ks[j]); } } catch (e) {}
+    try { localStorage.removeItem(SEEN); sessionStorage.clear(); } catch (e) {}
+    var base = location.origin + location.pathname + "?fresh=" + Date.now();
+    location.replace(base + (location.hash || ""));
+    setTimeout(function(){ try { location.reload(); } catch (e) {} }, 1500);
+  }
+
+  function show(cur){
+    msg.textContent = "This copy is out of date. The newest is " + cur + ".";
+    bar.hidden = false; bar.style.display = "flex";
+    go.textContent = "Update";
+    go.onclick = function(ev){
+      ev.preventDefault();
+      go.textContent = "Updating…";
+      go.style.opacity = ".7";
+      hardRefresh();
+    };
+    if (later) later.onclick = function(){ bar.hidden = true; bar.style.display = "none"; try { localStorage.setItem(SEEN, cur); } catch (e) {} };
+  }
+
+  function check(){
+    fetch("version.json?t=" + Date.now(), { cache: "no-store" })
+      .then(function(r){ return r.ok ? r.json() : null; })
+      .then(function(j){
+        if (!j || !j.build) return;
+        var mine = (typeof BUILD !== "undefined") ? BUILD : "";
+        if (mine && j.build && j.build !== mine) show(j.build);
+        else { bar.hidden = true; bar.style.display = "none"; }   /* same build: never nag */
+      })
+      .catch(function(){});
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function(){ setTimeout(check, 700); });
+  else setTimeout(check, 700);
+
+  /* the service worker can force this page to check again after a failed update */
+  try {
+    navigator.serviceWorker && navigator.serviceWorker.addEventListener("message", function(e){
+      if (e.data === "check-build") check();
+    });
+  } catch (e) {}
+})();
+</script>
+
+
+<script>
+/* r72: chapter browser. Overrides renderList; the rest of the app keeps calling it.
+   Fixes the old behaviour where tapping a chapter loaded it behind the chapter list. */
+(function () {
+  var CF = "all";
+  var PICKS = [1, 36, 55, 18, 67, 56, 2, 112];
+
+  function read(k, d) { try { return JSON.parse(localStorage.getItem(k) || JSON.stringify(d)); } catch (e) { return d; } }
+  function norm(t) {
+    return String(t == null ? "" : t).toLowerCase()
+      .replace(/[\u064B-\u0652\u0670\u06D6-\u06ED]/g, "")
+      .replace(/[\u2019'\u2018`\u00B4-]/g, "")
+      .trim();
+  }
+  function byN(n) {
+    if (!INDEX || !INDEX.surahs) return null;
+    for (var i = 0; i < INDEX.surahs.length; i++) { if (INDEX.surahs[i].n === n) return INDEX.surahs[i]; }
+    return null;
+  }
+
+  /* tapping a chapter must leave the chapters tab and show the reader */
+  function open(n) {
+    document.body.classList.remove("listmode");
+    var chap = document.getElementById("view-chapters");
+    if (chap && !chap.hidden) {
+      var btns = document.querySelectorAll(".tabbar button");
+      for (var i = 0; i < btns.length; i++) {
+        if (btns[i].dataset.tab === "read") { btns[i].click(); break; }
+      }
+    }
+    loadChapter(n);
+    window.scrollTo(0, 0);
+  }
+
+  function headOffset() {
+    var h = document.querySelector("header");
+    if (!h) return;
+    var v = Math.round(h.getBoundingClientRect().height);
+    if (v > 0) document.documentElement.style.setProperty("--headh", v + "px");
+  }
+  headOffset();
+  window.addEventListener("resize", headOffset);
+  window.addEventListener("orientationchange", function () { setTimeout(headOffset, 250); });
+  setTimeout(headOffset, 700);
+  setTimeout(headOffset, 2200);
+
+  function row(s) {
+    var b = document.createElement("button");
+    b.className = "ch2" + (s.n === CUR_N ? " active" : "");
+    b.setAttribute("data-n", s.n);
+    b.innerHTML = '<span class="num">' + s.n + '</span>' +
+      '<span class="txt"><b>' + esc(s.name) + '</b><small>' +
+        esc(s.meaning || "") + (s.meaning ? " \u00b7 " : "") + s.verses + ' verses \u00b7 ' + esc(s.place || "") +
+      '</small></span>' +
+      '<span class="ar" dir="rtl" lang="ar">' + esc(s.ar || "") + '</span>';
+    b.onclick = function () { open(s.n); };
+    return b;
+  }
+
+  function paintRecent() {
+    var box = document.getElementById("crecent");
+    if (!box) return;
+    var place = read("h12-place", {}) || {};
+    var opened = read("h12-opened", []);
+    if (!Array.isArray(opened)) opened = [];
+    var items = [], lastKey = null;
+    for (var k in place) { if (lastKey === null || (place[k] || 0) > (place[lastKey] || 0)) lastKey = k; }
+    try { var lk = localStorage.getItem("h12-last"); if (lk && byN(+lk)) lastKey = lk; } catch (e) {}
+    if (lastKey) { var s = byN(+lastKey); if (s) items.push({ s: s, v: place[lastKey] || 0, cont: true }); }
+    opened.slice().reverse().forEach(function (n) {
+      var s = byN(+n);
+      if (s && !items.some(function (x) { return x.s.n === s.n; }) && items.length < 4) items.push({ s: s, v: 0 });
+    });
+    box.innerHTML = "";
+    if (!items.length) { box.hidden = true; return; }
+    box.hidden = false;
+    items.forEach(function (it) {
+      var b = document.createElement("button");
+      b.className = "rcard";
+      var verse = it.v > 1 ? "verse " + it.v : (it.cont ? "start again" : "opened before");
+      b.innerHTML = '<span class="rc-n">' + it.s.n + '</span><span class="rc-t"><b>' +
+        (it.cont ? "Continue " + esc(it.s.name) : esc(it.s.name)) + '</b><small>' +
+        esc(it.s.meaning || "") + ' \u00b7 ' + verse + '</small></span>';
+      b.onclick = function () { open(it.s.n); };
+      box.appendChild(b);
+    });
+  }
+
+  function paintPicks() {
+    var box = document.getElementById("cpicks");
+    if (!box) return;
+    if (!INDEX || !INDEX.surahs) { box.innerHTML = ""; return; }
+    box.innerHTML = "";
+    var shown = {};
+    document.querySelectorAll("#crecent .rc-n").forEach(function (e) { shown[e.textContent.trim()] = 1; });
+    PICKS.forEach(function (n) {
+      var s = byN(n); if (!s) return;
+      if (shown[String(s.n)]) return;
+      var b = document.createElement("button");
+      b.className = "pick";
+      b.textContent = s.name;
+      b.onclick = function () { open(s.n); };
+      box.appendChild(b);
+    });
+  }
+
+  window.renderList = function (filter) {
+    var nav = document.getElementById("nav");
+    if (!nav) return;
+    if (!INDEX || !INDEX.surahs) return;
+    var input = document.getElementById("cq");
+    var f = norm((input && input.value) || filter || "");
+    var searching = !!f || CF !== "all";
+
+    var list = INDEX.surahs.filter(function (s) {
+      if (CF === "short" && !(s.verses <= 25)) return false;
+      if (CF !== "all" && CF !== "short" && s.place !== CF) return false;
+      if (!f) return true;
+      var n = String(s.n);
+      return norm(s.name).indexOf(f) >= 0 || norm(s.meaning).indexOf(f) >= 0 ||
+             norm(s.ar).indexOf(f) >= 0 || n === f || n.indexOf(f) === 0;
+    });
+
+    nav.innerHTML = "";
+    var cr = document.getElementById("crecent"), cp = document.getElementById("cpicks");
+    if (cr) cr.style.display = searching ? "none" : "";
+    if (cp) cp.style.display = searching ? "none" : "";
+    if (!searching) { paintRecent(); paintPicks(); }
+
+    var count = document.getElementById("ccount");
+    if (count) count.textContent = searching
+      ? (list.length + (list.length === 1 ? " chapter" : " chapters")) : "All chapters";
+
+    if (!list.length) {
+      var e = document.createElement("div");
+      e.className = "empty";
+      e.textContent = "No chapter matches that. Try a name, a meaning like mercy, or a number.";
+      nav.appendChild(e);
+      return;
+    }
+    list.forEach(function (s) { nav.appendChild(row(s)); });
+  };
+
+  function wire() {
+    var input = document.getElementById("cq");
+    if (input && !input.dataset.wired) {
+      input.dataset.wired = "1";
+      input.addEventListener("input", function () { renderList(input.value); });
+    }
+    document.querySelectorAll(".cchips button").forEach(function (b) {
+      if (b.dataset.wired) return;
+      b.dataset.wired = "1";
+      b.onclick = function () {
+        CF = b.dataset.cf;
+        document.querySelectorAll(".cchips button").forEach(function (x) { x.classList.toggle("on", x === b); });
+        renderList((input && input.value) || "");
+      };
+    });
+  }
+  wire();
+
+  /* repaint if the tab is opened before the index arrives */
+  var tries = 0;
+  var timer = setInterval(function () {
+    tries++;
+    var nav = document.getElementById("nav");
+    var vc = document.getElementById("view-chapters");
+    if (vc && !vc.hidden && INDEX && INDEX.surahs && nav && !nav.querySelector(".ch2")) renderList("");
+    if (tries > 40) clearInterval(timer);
+  }, 400);
+
+
+  /* the reader must not sit below the home page: opening a chapter hides the front page */
+  var baseLoad = window.loadChapter;
+  if (typeof baseLoad === "function" && !window.__readingHooked) {
+    window.__readingHooked = true;
+    window.loadChapter = function (n, v) {
+      document.body.classList.add("reading");
+      return baseLoad.call(window, n, v);
+    };
+    document.querySelectorAll('.tabbar button').forEach(function (b) {
+      if (b.dataset.tab !== "read") return;
+      var prev = b.onclick;
+      b.onclick = function (e) {
+        document.body.classList.remove("reading");
+        if (prev) return prev.call(this, e);
+        switchTab("read");
+      };
+    });
+  }
+
+  /* deep link: ?tab=chapters opens the chapter browser straight away */
+  if (/[?&]tab=chapters/.test(location.search)) {
+    setTimeout(function () {
+      var b = document.querySelector('.tabbar button[data-tab="chapters"]');
+      if (b) b.click();
+    }, 150);
+  }
+})();
+
+/* r75: wrap the second row of the reading bar once Repeat and Listen exist */
+(function () {
+  function tidy() {
+    var inn = document.querySelector("#stepbar .in");
+    if (!inn || inn.querySelector(".row2")) return;
+    var jump = document.getElementById("jump"), go = document.getElementById("go"),
+        res = document.getElementById("resume"), rep = document.getElementById("btnRepeat"),
+        lis = document.getElementById("btnListen");
+    if (!jump || !go || !res || !rep || !lis) return;
+    var row = document.createElement("div");
+    row.className = "row2";
+    [jump, go, res, rep, lis].forEach(function (n) { row.appendChild(n); });
+    inn.appendChild(row);
+  }
+  var n = 0, t = setInterval(function () { tidy(); if (++n > 60 || document.querySelector("#stepbar .row2")) clearInterval(t); }, 250);
+})();
+
+</script>
+</body>
+</html>
